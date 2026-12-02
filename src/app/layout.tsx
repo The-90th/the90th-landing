@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   description:
     "منصة مصرية متكاملة تربط اللاعبين وأصحاب الملاعب ومنظمي البطولات والأكاديميات والمدربين وأولياء الأمور في تجربة منظمة وموثوقة.",
   icons: {
-    icon: "/brand/the-90th-badge-neon.png",
+    icon: "/favicon.ico",
     apple: "/brand/the-90th-badge-neon.png",
   },
   openGraph: {
