@@ -70,7 +70,7 @@ export function LandingPage() {
               alt=""
               fill
               sizes="100vw"
-              className="hero-stadium-animate object-cover object-center opacity-45"
+              className="hero-stadium-background object-cover object-center opacity-45"
               priority
             />
             <div
