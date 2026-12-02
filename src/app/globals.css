@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* 1. Brand palette */
+  --color-pitch-950: #071914;
+  --color-pitch-900: #0b221b;
+  --color-turf-700: #15803d;
+  --color-turf-600: #16a34a;
+  --color-lime-400: #a6ee3b;
+  --color-lime-500: #94e028;
+  --color-lime-600: #7ab91d;
+  --color-lime-ink: #07140e;
+
+  --color-charcoal-900: #111514;
+  --color-charcoal-800: #181e1c;
+  --color-charcoal-700: #222b26;
+
+  --color-white: #ffffff;
+  --color-off-white: #f4f7f5;
+  --color-gray-300: #c2cbc6;
+  --color-gray-400: #a0aaa4;
+  --color-gray-500: #8a9690;
+  --color-gray-600: #65716a;
+
+  /* 2. Brand identity */
+  --brand-primary: var(--color-lime-500);
+  --brand-primary-hover: var(--color-lime-400);
+  --brand-primary-active: var(--color-lime-600);
+  --brand-primary-foreground: var(--color-lime-ink);
+
+  --brand-secondary: var(--color-turf-600);
+  --brand-secondary-hover: var(--color-turf-700);
+
+  /* 3. Backgrounds (distinct contrast between page and cards) */
+  --bg-page: var(--color-pitch-950);
+  --bg-page-alt: var(--color-pitch-900);
+  --bg-surface: #15221d;
+  --bg-surface-subtle: #1d2d27;
+  --bg-surface-elevated: #243730;
+  --nav-bg: rgb(7 25 20 / 92%);
+
+  /* 4. Text */
+  --text-primary: var(--color-off-white);
+  --text-secondary: var(--color-gray-300);
+  --text-muted: var(--color-gray-500);
+  --text-link: var(--color-lime-400);
+
+  /* 5. Borders and focus */
+  --border-default: rgb(244 247 245 / 15%);
+  --border-subtle: rgb(244 247 245 / 10%);
+  --border-brand: rgb(148 224 40 / 42%);
+  --border-focus: var(--color-lime-400);
+
+  /* 6. Interactive states */
+  --action-primary-bg: var(--brand-primary);
+  --action-primary-hover: var(--brand-primary-hover);
+  --action-primary-text: var(--brand-primary-foreground);
+  --action-secondary-bg: var(--bg-surface-subtle);
+  --action-secondary-hover: #263b33;
+  --focus-ring: 0 0 0 3px rgb(148 224 40 / 30%);
+
+  /* 7. Semantic colors */
+  --status-success: #4ade80;
+  --status-success-bg: rgb(34 197 94 / 14%);
+  --status-success-border: rgb(74 222 128 / 30%);
+
+  --status-danger: #f87171;
+  --status-danger-bg: rgb(239 68 68 / 14%);
+  --status-danger-border: rgb(248 113 113 / 30%);
+
+  /* 8. Shadows & gradients */
+  --shadow-md: 0 1px 0 rgb(244 247 245 / 6%) inset, 0 12px 30px rgb(0 0 0 / 34%);
+  --shadow-brand: 0 4px 14px rgb(148 224 40 / 18%);
+  --gradient-hero: radial-gradient(
+    ellipse at 70% 30%,
+    rgb(22 163 74 / 18%) 0%,
+    transparent 55%
+  );
+  --grid-line: rgb(22 163 74 / 7%);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-montserrat), var(--font-cairo), sans-serif;
+  --font-heading: var(--font-montserrat), var(--font-cairo), sans-serif;
+  --font-body: var(--font-inter), var(--font-cairo), system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-arabic);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 3px;
+  box-shadow: var(--focus-ring);
+}
+
+::selection {
+  background: var(--color-lime-500);
+  color: var(--color-lime-ink);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pitch-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes hero-stadium-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.hero-stadium-animate {
+  animation: hero-stadium-zoom 38s ease-in-out infinite alternate;
+  will-change: transform;
 }
