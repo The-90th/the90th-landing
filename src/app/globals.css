@@ -33,12 +33,12 @@
   --brand-secondary: var(--color-turf-600);
   --brand-secondary-hover: var(--color-turf-700);
 
-  /* 3. Backgrounds (distinct contrast between page and cards) */
+  /* 3. Backgrounds (60% pitch dark, 30% neutral charcoal surfaces) */
   --bg-page: var(--color-pitch-950);
-  --bg-page-alt: var(--color-pitch-900);
-  --bg-surface: #15221d;
-  --bg-surface-subtle: #1d2d27;
-  --bg-surface-elevated: #243730;
+  --bg-page-alt: #0a2019;
+  --bg-surface: #151b19;
+  --bg-surface-subtle: #1e2623;
+  --bg-surface-elevated: #242e2a;
   --nav-bg: rgb(7 25 20 / 92%);
 
   /* 4. Text */
@@ -48,9 +48,9 @@
   --text-link: var(--color-lime-400);
 
   /* 5. Borders and focus */
-  --border-default: rgb(244 247 245 / 15%);
-  --border-subtle: rgb(244 247 245 / 10%);
-  --border-brand: rgb(148 224 40 / 42%);
+  --border-default: rgb(244 247 245 / 13%);
+  --border-subtle: rgb(244 247 245 / 8%);
+  --border-brand: rgb(148 224 40 / 35%);
   --border-focus: var(--color-lime-400);
 
   /* 6. Interactive states */
@@ -58,7 +58,7 @@
   --action-primary-hover: var(--brand-primary-hover);
   --action-primary-text: var(--brand-primary-foreground);
   --action-secondary-bg: var(--bg-surface-subtle);
-  --action-secondary-hover: #263b33;
+  --action-secondary-hover: #27322e;
   --focus-ring: 0 0 0 3px rgb(148 224 40 / 30%);
 
   /* 7. Semantic colors */
@@ -79,6 +79,9 @@
     transparent 55%
   );
   --grid-line: rgb(22 163 74 / 7%);
+  --scrollbar-track: var(--color-pitch-950);
+  --scrollbar-thumb: rgb(148 224 40 / 38%);
+  --scrollbar-thumb-hover: rgb(148 224 40 / 62%);
 }
 
 @theme inline {
@@ -90,6 +93,27 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 2px solid var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
 }
 
 body {

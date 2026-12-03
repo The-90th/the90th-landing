@@ -65,9 +65,9 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
             type="button"
             onClick={onToggleLocale}
             aria-label="Toggle language"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-(--border-default) bg-(--action-secondary-bg) px-3 py-2 text-xs font-semibold text-(--text-primary) transition hover:bg-(--action-secondary-hover) hover:border-(--border-brand) cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-(--border-default) bg-(--action-secondary-bg) px-3 py-2 text-xs font-semibold text-(--text-primary) transition hover:bg-(--action-secondary-hover) cursor-pointer"
           >
-            <Globe className="h-3.5 w-3.5 text-(--brand-primary)" />
+            <Globe className="h-3.5 w-3.5 text-(--text-secondary)" />
             <span>{copy.switchLangLabel}</span>
           </button>
 
@@ -87,7 +87,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
             aria-label="Toggle language"
             className="inline-flex items-center gap-1 rounded-lg border border-(--border-default) bg-(--action-secondary-bg) px-2.5 py-1.5 text-xs font-semibold text-(--text-primary) cursor-pointer"
           >
-            <Globe className="h-3.5 w-3.5 text-(--brand-primary)" />
+            <Globe className="h-3.5 w-3.5 text-(--text-secondary)" />
             <span>{copy.switchLangLabel}</span>
           </button>
 

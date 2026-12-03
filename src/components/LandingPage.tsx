@@ -26,7 +26,7 @@ import { SocialLinks } from "./SocialLinks";
 import { WaitlistForm } from "./WaitlistForm";
 
 function PillarIcon({ icon }: { icon: PillarItem["icon"] }) {
-  const iconClass = "h-6 w-6 text-(--brand-primary)";
+  const iconClass = "h-6 w-6 text-(--text-primary)";
   switch (icon) {
     case "calendar":
       return <CalendarCheck className={iconClass} />;
@@ -91,7 +91,7 @@ export function LandingPage() {
 
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-(--border-brand) bg-(--bg-surface)/90 px-3.5 py-1.5 text-xs font-semibold text-(--text-link) backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 rounded-full border border-(--border-default) bg-(--bg-surface)/90 px-3.5 py-1.5 text-xs font-semibold text-(--text-secondary) backdrop-blur-sm">
                 <Sparkles className="h-3.5 w-3.5 text-(--brand-primary)" />
                 <span>{copy.hero.eyebrow}</span>
               </div>
@@ -125,7 +125,7 @@ export function LandingPage() {
               <div className="mt-10 grid grid-cols-3 gap-4 border-t border-(--border-default) pt-8">
                 {copy.hero.stats.map((stat) => (
                   <div key={stat.label}>
-                    <div className="tabular-nums font-heading text-2xl font-extrabold text-(--brand-primary) sm:text-3xl">
+                    <div className="tabular-nums font-heading text-2xl font-extrabold text-(--text-primary) sm:text-3xl">
                       {stat.value}
                     </div>
                     <div className="mt-1 text-xs leading-snug text-(--text-secondary) sm:text-sm">
@@ -185,7 +185,7 @@ export function LandingPage() {
         <section id="about" className="border-b border-(--border-default) bg-(--bg-page-alt) py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-(--text-link)">
+              <span className="text-xs font-bold uppercase tracking-wider text-(--text-muted)">
                 {copy.about.eyebrow}
               </span>
               <h2 className="mt-2 text-2xl font-bold text-(--text-primary) sm:text-4xl">
@@ -205,7 +205,7 @@ export function LandingPage() {
                 >
                   <div>
                     <h3 className="text-lg font-bold text-(--text-primary)">{card.title}</h3>
-                    <div className="mt-4 rounded-xl border border-(--status-danger-border) bg-(--status-danger-bg) p-3.5">
+                    <div className="mt-4 rounded-xl border border-(--border-subtle) bg-(--bg-surface-subtle) p-3.5">
                       <span className="text-[11px] font-bold uppercase tracking-wide text-(--status-danger)">
                         {isRtl ? "الوضع التقليدي" : "Before"}
                       </span>
@@ -215,7 +215,7 @@ export function LandingPage() {
                     </div>
                   </div>
 
-                  <div className="mt-3 rounded-xl border border-(--status-success-border) bg-(--status-success-bg) p-3.5">
+                  <div className="mt-3 rounded-xl border border-(--border-default) bg-(--bg-surface-elevated) p-3.5">
                     <span className="text-[11px] font-bold uppercase tracking-wide text-(--status-success)">
                       {isRtl ? "مع The 90th" : "With The 90th"}
                     </span>
@@ -233,7 +233,7 @@ export function LandingPage() {
         <section id="pillars" className="border-b border-(--border-default) bg-(--bg-page) py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-(--text-link)">
+              <span className="text-xs font-bold uppercase tracking-wider text-(--text-muted)">
                 {copy.pillars.eyebrow}
               </span>
               <h2 className="mt-2 text-2xl font-bold text-(--text-primary) sm:text-4xl">
@@ -252,10 +252,10 @@ export function LandingPage() {
                   style={{ boxShadow: "var(--shadow-md)" }}
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-(--border-brand) bg-(--bg-surface-elevated)">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-(--border-default) bg-(--bg-surface-subtle)">
                       <PillarIcon icon={item.icon} />
                     </div>
-                    <span className="rounded-full border border-(--status-success-border) bg-(--status-success-bg) px-3 py-1 font-heading text-xs font-semibold text-(--status-success)">
+                    <span className="rounded-full border border-(--border-default) bg-(--bg-surface-subtle) px-3 py-1 font-heading text-xs font-semibold text-(--text-secondary)">
                       {item.tag}
                     </span>
                   </div>
@@ -271,7 +271,7 @@ export function LandingPage() {
                         key={bullet}
                         className="flex items-start gap-2.5 text-sm text-(--text-primary)"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-(--brand-secondary)" />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-(--text-muted)" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -286,7 +286,7 @@ export function LandingPage() {
         <section id="roles" className="border-b border-(--border-default) bg-(--bg-page-alt) py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-(--text-link)">
+              <span className="text-xs font-bold uppercase tracking-wider text-(--text-muted)">
                 {copy.audience.eyebrow}
               </span>
               <h2 className="mt-2 text-2xl font-bold text-(--text-primary) sm:text-4xl">
@@ -322,7 +322,7 @@ export function LandingPage() {
               style={{ boxShadow: "var(--shadow-md)" }}
             >
               <div className="lg:col-span-8">
-                <span className="inline-block rounded-full border border-(--status-success-border) bg-(--status-success-bg) px-3 py-1 text-xs font-semibold text-(--status-success)">
+                <span className="inline-block rounded-full border border-(--border-default) bg-(--bg-surface-subtle) px-3 py-1 text-xs font-semibold text-(--text-secondary)">
                   {currentTab.badge}
                 </span>
                 <h3 className="mt-4 text-2xl font-bold text-(--text-primary)">
@@ -338,7 +338,7 @@ export function LandingPage() {
                       key={bullet}
                       className="flex items-start gap-2.5 rounded-xl border border-(--border-subtle) bg-(--bg-surface-subtle) p-3.5 text-sm text-(--text-primary)"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-(--brand-secondary)" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-(--text-muted)" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -366,7 +366,7 @@ export function LandingPage() {
         <section id="trust" className="border-b border-(--border-default) bg-(--bg-page) py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-(--text-link)">
+              <span className="text-xs font-bold uppercase tracking-wider text-(--text-muted)">
                 {copy.trust.eyebrow}
               </span>
               <h2 className="mt-2 text-2xl font-bold text-(--text-primary) sm:text-4xl">
@@ -384,7 +384,7 @@ export function LandingPage() {
                   className="rounded-2xl border border-(--border-default) bg-(--bg-surface) p-6 transition hover:border-(--border-brand)"
                   style={{ boxShadow: "var(--shadow-md)" }}
                 >
-                  <ShieldCheck className="h-7 w-7 text-(--brand-secondary)" />
+                  <ShieldCheck className="h-7 w-7 text-(--text-secondary)" />
                   <h3 className="mt-4 text-base font-bold text-(--text-primary)">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
                     {item.description}
@@ -399,7 +399,7 @@ export function LandingPage() {
         <section id="waitlist" className="bg-(--bg-page-alt) py-16 sm:py-24 pitch-grid-bg">
           <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-(--text-link)">
+              <span className="text-xs font-bold uppercase tracking-wider text-(--text-muted)">
                 {copy.waitlist.eyebrow}
               </span>
               <h2 className="mt-2 text-2xl font-bold text-(--text-primary) sm:text-4xl">
@@ -433,7 +433,7 @@ export function LandingPage() {
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="mt-4 inline-flex items-center gap-2 rounded-xl border border-(--border-default) bg-(--bg-surface) px-4 py-2.5 text-xs font-semibold text-(--text-secondary) transition hover:border-(--border-brand) hover:text-(--text-link)"
               >
-                <Mail className="h-4 w-4 text-(--brand-primary)" />
+                <Mail className="h-4 w-4 text-(--text-secondary)" />
                 <span dir="ltr">{CONTACT_EMAIL}</span>
               </a>
             </div>
@@ -478,7 +478,7 @@ export function LandingPage() {
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-(--text-secondary) transition hover:text-(--text-link)"
                 >
-                  <Mail className="h-3.5 w-3.5 text-(--brand-primary)" />
+                  <Mail className="h-3.5 w-3.5 text-(--text-muted)" />
                   <span dir="ltr">{CONTACT_EMAIL}</span>
                 </a>
               </div>

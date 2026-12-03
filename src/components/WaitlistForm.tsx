@@ -103,7 +103,7 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
                 onClick={() => setRole(item.id)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer sm:text-sm ${
                   active
-                    ? "bg-(--action-primary-bg) text-(--action-primary-text)"
+                    ? "border border-(--border-brand) bg-(--bg-surface-elevated) text-(--text-primary)"
                     : "border border-(--border-default) bg-(--action-secondary-bg) text-(--text-secondary) hover:bg-(--action-secondary-hover) hover:text-(--text-primary)"
                 }`}
               >
@@ -192,7 +192,7 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
       </button>
 
       <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-(--text-muted)">
-        <Lock className="h-3.5 w-3.5 text-(--brand-secondary)" />
+        <Lock className="h-3.5 w-3.5 text-(--text-muted)" />
         <span>{copy.privacyNote}</span>
       </p>
     </form>
