@@ -35,6 +35,25 @@ export const metadata: Metadata = {
   title: "The 90th | منصة كرة القدم المتكاملة — حجز ملاعب، بطولات، وأكاديميات",
   description:
     "منصة مصرية متكاملة تربط اللاعبين وأصحاب الملاعب ومنظمي البطولات والأكاديميات والمدربين وأولياء الأمور في تجربة منظمة وموثوقة.",
+  keywords: [
+    "حجز ملاعب",
+    "كرة قدم مصر",
+    "تنظيم بطولات",
+    "أكاديميات كرة قدم",
+    "ملاعب خماسي",
+    "ملاعب سباعي",
+    "The 90th",
+    "football pitch booking Egypt",
+    "tournament management Egypt",
+    "football academy Egypt",
+  ],
+  alternates: {
+    canonical: "/",
+    languages: {
+      ar: "/",
+      en: "/",
+    },
+  },
   icons: {
     icon: "/favicon.ico",
     apple: "/brand/the-90th-badge-neon.png",
@@ -43,6 +62,26 @@ export const metadata: Metadata = {
     title: "The 90th — Connected Football Ecosystem",
     description:
       "Pitch Discovery & Booking, Tournament Management, Football Academies, and Friendly Matches in one platform.",
+    url: "/",
+    siteName: "The 90th",
+    locale: "ar_EG",
+    type: "website",
+    images: [
+      {
+        url: "/brand/the-90th-stadium-hero.png",
+        width: 1200,
+        height: 630,
+        alt: "The 90th — منظومة كرة القدم المتكاملة في مصر",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@the90th_app",
+    creator: "@the90th_app",
+    title: "The 90th | منصة كرة القدم المتكاملة",
+    description:
+      "كل كرة القدم المحلية في منصة واحدة — حجز ملاعب، بطولات، أكاديميات، ووديات.",
     images: ["/brand/the-90th-stadium-hero.png"],
   },
 };

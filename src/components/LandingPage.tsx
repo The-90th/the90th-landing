@@ -8,18 +8,21 @@ import {
   CalendarCheck,
   Check,
   GraduationCap,
+  Mail,
   ShieldCheck,
   Sparkles,
   Swords,
   Trophy,
 } from "lucide-react";
 import {
+  CONTACT_EMAIL,
   LANDING_COPY,
   type AudienceRoleId,
   type Locale,
   type PillarItem,
 } from "@/data/landing-content";
 import { Navbar } from "./Navbar";
+import { SocialLinks } from "./SocialLinks";
 import { WaitlistForm } from "./WaitlistForm";
 
 function PillarIcon({ icon }: { icon: PillarItem["icon"] }) {
@@ -139,13 +142,13 @@ export function LandingPage() {
                 style={{ boxShadow: "var(--shadow-md)" }}
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="h-36 w-36 overflow-hidden rounded-3xl border border-(--border-brand) bg-(--bg-surface-subtle) shadow-lg">
+                  <div className="h-36 w-36 overflow-hidden rounded-3xl shadow-lg">
                     <Image
                       src="/brand/the-90th-badge-neon.png"
                       alt="The 90th Neon Badge"
                       width={160}
                       height={160}
-                      className="h-full w-full scale-[1.09] object-cover"
+                      className="h-full w-full object-contain"
                       priority
                     />
                   </div>
@@ -343,14 +346,14 @@ export function LandingPage() {
               </div>
 
               <div className="flex flex-col items-center justify-center lg:col-span-4">
-                <div className="overflow-hidden rounded-3xl border border-(--border-brand) bg-(--bg-surface-subtle) p-3">
+                <div className="rounded-3xl border border-(--border-default) bg-(--bg-surface-subtle) p-4">
                   <div className="h-48 w-48 overflow-hidden rounded-2xl sm:h-56 sm:w-56">
                     <Image
                       src="/brand/the-90th-badge-neon.png"
                       alt="The 90th Brand Identity"
                       width={240}
                       height={240}
-                      className="h-full w-full scale-[1.09] object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                 </div>
@@ -407,13 +410,13 @@ export function LandingPage() {
               </p>
 
               <div className="mt-8 flex items-center gap-4 rounded-2xl border border-(--border-default) bg-(--bg-surface) p-4">
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-(--border-brand)">
+                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl">
                   <Image
                     src="/brand/the-90th-badge-neon.png"
                     alt="The 90th App Icon"
                     width={56}
                     height={56}
-                    className="h-full w-full scale-[1.09] object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <div>
@@ -425,6 +428,14 @@ export function LandingPage() {
                   </p>
                 </div>
               </div>
+
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-(--border-default) bg-(--bg-surface) px-4 py-2.5 text-xs font-semibold text-(--text-secondary) transition hover:border-(--border-brand) hover:text-(--text-link)"
+              >
+                <Mail className="h-4 w-4 text-(--brand-primary)" />
+                <span dir="ltr">{CONTACT_EMAIL}</span>
+              </a>
             </div>
 
             <div className="lg:col-span-7">
@@ -440,13 +451,13 @@ export function LandingPage() {
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-6">
               <div className="flex items-center gap-3">
-                <div className="h-11 w-11 overflow-hidden rounded-xl border border-(--border-brand)">
+                <div className="h-11 w-11 overflow-hidden rounded-xl">
                   <Image
                     src="/brand/the-90th-badge-neon.png"
                     alt="The 90th Emblem"
                     width={44}
                     height={44}
-                    className="h-full w-full scale-[1.09] object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <span className="font-heading text-lg font-extrabold tracking-wider text-(--text-primary)">
@@ -457,6 +468,20 @@ export function LandingPage() {
                 {copy.footer.tagline}
               </p>
               <p className="mt-2 text-xs text-(--text-muted)">{copy.footer.ecosystemNote}</p>
+
+              <div className="mt-5">
+                <p className="mb-2.5 text-xs font-semibold text-(--text-muted)">
+                  {copy.footer.followTitle}
+                </p>
+                <SocialLinks />
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="mt-3 inline-flex items-center gap-2 text-xs font-medium text-(--text-secondary) transition hover:text-(--text-link)"
+                >
+                  <Mail className="h-3.5 w-3.5 text-(--brand-primary)" />
+                  <span dir="ltr">{CONTACT_EMAIL}</span>
+                </a>
+              </div>
             </div>
 
             <div className="md:col-span-3">

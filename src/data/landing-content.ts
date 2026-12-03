@@ -27,6 +27,42 @@ export interface AudienceTab {
   badge: string;
 }
 
+export interface SocialLinkItem {
+  id: "x" | "instagram" | "youtube" | "facebook";
+  label: string;
+  handle: string;
+  href: string;
+}
+
+export const CONTACT_EMAIL = "the90th.app@gmail.com";
+
+export const SOCIAL_LINKS: SocialLinkItem[] = [
+  {
+    id: "x",
+    label: "X (Twitter)",
+    handle: "@the90th_app",
+    href: "https://x.com/the90th_app",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    handle: "@the90th_app",
+    href: "https://www.instagram.com/the90th_app/",
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    handle: "@the90th_app",
+    href: "https://www.youtube.com/@the90th_app",
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    handle: "the90thapp",
+    href: "https://www.facebook.com/the90thapp/",
+  },
+];
+
 export interface LandingCopy {
   nav: {
     about: string;
@@ -100,6 +136,7 @@ export interface LandingCopy {
     rights: string;
     linksTitle: string;
     pillarsTitle: string;
+    followTitle: string;
   };
 }
 
@@ -340,6 +377,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       rights: "جميع الحقوق محفوظة.",
       linksTitle: "روابط سريعة",
       pillarsTitle: "المحاور",
+      followTitle: "تابعنا على المنصات الرسمية",
     },
   },
   en: {
@@ -578,6 +616,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       rights: "All rights reserved.",
       linksTitle: "Quick Links",
       pillarsTitle: "Capabilities",
+      followTitle: "Follow Us",
     },
   },
 };

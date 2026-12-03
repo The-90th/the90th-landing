@@ -28,13 +28,13 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
           href="#"
           className="flex items-center gap-3 rounded-lg"
         >
-          <div className="h-10 w-10 overflow-hidden rounded-xl border border-(--border-brand) bg-(--bg-surface)">
+          <div className="h-10 w-10 overflow-hidden rounded-xl">
             <Image
               src="/brand/the-90th-badge-neon.png"
               alt="The 90th Emblem"
               width={40}
               height={40}
-              className="h-full w-full scale-[1.09] object-cover"
+              className="h-full w-full object-contain"
               priority
             />
           </div>
