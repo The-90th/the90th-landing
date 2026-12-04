@@ -397,8 +397,29 @@ export function LandingPage() {
         </section>
 
         {/* WAITLIST / EARLY ACCESS */}
-        <section id="waitlist" className="bg-(--bg-page-alt) py-16 sm:py-24 pitch-grid-bg">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <section
+          id="waitlist"
+          className="relative isolate overflow-hidden bg-(--bg-page) py-16 sm:py-24"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <Image
+              src="/brand/the-90th-stadium-hero.png"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-center opacity-60"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgb(7 25 20 / 68%) 0%, rgb(7 25 20 / 60%) 52%, rgb(7 25 20 / 80%) 100%)",
+              }}
+            />
+            <div className="pitch-grid-bg absolute inset-0 opacity-30" />
+          </div>
+
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-5">
               <span className="text-xs font-bold uppercase tracking-wider text-(--text-muted)">
                 {copy.waitlist.eyebrow}
