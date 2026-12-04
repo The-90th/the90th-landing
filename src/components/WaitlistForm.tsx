@@ -61,20 +61,20 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
   if (submitted) {
     return (
       <div
-        className="rounded-2xl border border-(--border-brand) bg-(--bg-surface) p-8 text-center"
-        style={{ boxShadow: "var(--shadow-md)" }}
+        className="rounded-2xl border border-(--card-border) bg-(--card-surface) p-8 text-center"
+        style={{ boxShadow: "var(--card-shadow)" }}
       >
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-(--status-success-border) bg-(--status-success-bg) text-(--status-success)">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-(--card-border-mint) bg-(--card-surface-mint) text-(--card-accent)">
           <CheckCircle2 className="h-8 w-8" />
         </div>
-        <h3 className="text-xl font-bold text-(--text-primary)">{copy.successTitle}</h3>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-(--text-secondary)">
+        <h3 className="text-xl font-bold text-(--card-ink)">{copy.successTitle}</h3>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-(--card-ink-secondary)">
           {copy.successBody}
         </p>
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-6 rounded-xl border border-(--border-brand) bg-(--bg-surface-subtle) px-5 py-2.5 text-sm font-semibold text-(--text-link) transition hover:bg-(--action-primary-bg) hover:text-(--action-primary-text) cursor-pointer"
+          className="mt-6 rounded-xl bg-(--action-primary-bg) px-5 py-2.5 text-sm font-semibold text-(--action-primary-text) transition hover:opacity-90 cursor-pointer"
         >
           {copy.submitAnother}
         </button>
@@ -85,12 +85,12 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-(--border-default) bg-(--bg-surface) p-6 sm:p-8"
-      style={{ boxShadow: "var(--shadow-md)" }}
+      className="rounded-2xl border border-(--card-border) bg-(--card-surface) p-6 sm:p-8"
+      style={{ boxShadow: "var(--card-shadow)" }}
       noValidate
     >
       <div>
-        <label className="block text-sm font-semibold text-(--text-primary)">
+        <label className="block text-sm font-bold text-(--card-ink)">
           {copy.rolesLabel}
         </label>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -103,8 +103,8 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
                 onClick={() => setRole(item.id)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer sm:text-sm ${
                   active
-                    ? "border border-(--border-brand) bg-(--bg-surface-elevated) text-(--text-primary)"
-                    : "border border-(--border-default) bg-(--action-secondary-bg) text-(--text-secondary) hover:bg-(--action-secondary-hover) hover:text-(--text-primary)"
+                    ? "bg-(--action-primary-bg) text-(--action-primary-text)"
+                    : "border border-(--card-border) bg-(--card-surface-subtle) text-(--card-ink-secondary) hover:border-(--card-accent) hover:text-(--card-ink)"
                 }`}
               >
                 {item.label}
@@ -116,7 +116,7 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="waitlist-name" className="block text-xs font-semibold text-(--text-secondary)">
+          <label htmlFor="waitlist-name" className="block text-xs font-bold text-(--card-ink-secondary)">
             {copy.nameLabel} *
           </label>
           <input
@@ -126,12 +126,12 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
             onChange={(e) => setName(e.target.value)}
             placeholder={copy.namePlaceholder}
             required
-            className="mt-1.5 w-full rounded-xl border border-(--border-default) bg-(--bg-surface-subtle) px-3.5 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-focus) focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-(--card-border) bg-(--card-surface-subtle) px-3.5 py-2.5 text-sm text-(--card-ink) placeholder:text-(--card-ink-muted) focus:border-(--card-accent) focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="waitlist-contact" className="block text-xs font-semibold text-(--text-secondary)">
+          <label htmlFor="waitlist-contact" className="block text-xs font-bold text-(--card-ink-secondary)">
             {copy.contactLabel} *
           </label>
           <input
@@ -141,13 +141,13 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
             onChange={(e) => setContact(e.target.value)}
             placeholder={copy.contactPlaceholder}
             required
-            className="mt-1.5 w-full rounded-xl border border-(--border-default) bg-(--bg-surface-subtle) px-3.5 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-focus) focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-(--card-border) bg-(--card-surface-subtle) px-3.5 py-2.5 text-sm text-(--card-ink) placeholder:text-(--card-ink-muted) focus:border-(--card-accent) focus:outline-none"
           />
         </div>
       </div>
 
       <div className="mt-4">
-        <label htmlFor="waitlist-city" className="block text-xs font-semibold text-(--text-secondary)">
+        <label htmlFor="waitlist-city" className="block text-xs font-bold text-(--card-ink-secondary)">
           {copy.cityLabel} *
         </label>
         <input
@@ -157,12 +157,12 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
           onChange={(e) => setCity(e.target.value)}
           placeholder={copy.cityPlaceholder}
           required
-          className="mt-1.5 w-full rounded-xl border border-(--border-default) bg-(--bg-surface-subtle) px-3.5 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-focus) focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-(--card-border) bg-(--card-surface-subtle) px-3.5 py-2.5 text-sm text-(--card-ink) placeholder:text-(--card-ink-muted) focus:border-(--card-accent) focus:outline-none"
         />
       </div>
 
       <div className="mt-4">
-        <label htmlFor="waitlist-notes" className="block text-xs font-semibold text-(--text-secondary)">
+        <label htmlFor="waitlist-notes" className="block text-xs font-bold text-(--card-ink-secondary)">
           {copy.notesLabel}
         </label>
         <textarea
@@ -171,12 +171,12 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder={copy.notesPlaceholder}
-          className="mt-1.5 w-full rounded-xl border border-(--border-default) bg-(--bg-surface-subtle) px-3.5 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:border-(--border-focus) focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-(--card-border) bg-(--card-surface-subtle) px-3.5 py-2.5 text-sm text-(--card-ink) placeholder:text-(--card-ink-muted) focus:border-(--card-accent) focus:outline-none"
         />
       </div>
 
       {error && (
-        <p className="mt-4 rounded-lg border border-(--status-danger-border) bg-(--status-danger-bg) px-3 py-2 text-xs font-medium text-(--status-danger)">
+        <p className="mt-4 rounded-lg border border-[#fca5a5] bg-[#fee2e2] px-3 py-2 text-xs font-semibold text-[#991b1b]">
           {error}
         </p>
       )}
@@ -191,8 +191,8 @@ export function WaitlistForm({ copy }: WaitlistFormProps) {
         <span>{submitting ? copy.submitting : copy.submit}</span>
       </button>
 
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-(--text-muted)">
-        <Lock className="h-3.5 w-3.5 text-(--text-muted)" />
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-(--card-ink-muted)">
+        <Lock className="h-3.5 w-3.5 text-(--card-ink-muted)" />
         <span>{copy.privacyNote}</span>
       </p>
     </form>

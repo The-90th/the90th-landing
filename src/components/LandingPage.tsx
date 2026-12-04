@@ -26,7 +26,7 @@ import { SocialLinks } from "./SocialLinks";
 import { WaitlistForm } from "./WaitlistForm";
 
 function PillarIcon({ icon }: { icon: PillarItem["icon"] }) {
-  const iconClass = "h-6 w-6 text-(--text-primary)";
+  const iconClass = "h-6 w-6 text-(--card-accent)";
   switch (icon) {
     case "calendar":
       return <CalendarCheck className={iconClass} />;
@@ -200,26 +200,27 @@ export function LandingPage() {
               {copy.about.cards.map((card) => (
                 <div
                   key={card.title}
-                  className="flex flex-col justify-between rounded-2xl border border-(--border-default) bg-(--bg-surface) p-6 transition hover:border-(--border-brand)"
-                  style={{ boxShadow: "var(--shadow-md)" }}
+                  className="flex flex-col justify-between rounded-2xl border border-(--card-border) bg-(--card-surface) p-6 transition hover:-translate-y-0.5"
+                  style={{ boxShadow: "var(--card-shadow)" }}
                 >
                   <div>
-                    <h3 className="text-lg font-bold text-(--text-primary)">{card.title}</h3>
-                    <div className="mt-4 rounded-xl border border-(--border-subtle) bg-(--bg-surface-subtle) p-3.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wide text-(--status-danger)">
+                    <h3 className="text-lg font-bold text-(--card-ink)">{card.title}</h3>
+                    <div className="mt-4 rounded-xl border border-(--card-border) bg-(--card-surface-subtle) p-3.5">
+                      <span className="inline-block rounded-full bg-[#fee2e2] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#991b1b]">
                         {isRtl ? "الوضع التقليدي" : "Before"}
                       </span>
-                      <p className="mt-1 text-sm leading-relaxed text-(--text-secondary)">
+                      <p className="mt-2 text-sm leading-relaxed text-(--card-ink-secondary)">
                         {card.before}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-3 rounded-xl border border-(--border-default) bg-(--bg-surface-elevated) p-3.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wide text-(--status-success)">
-                      {isRtl ? "مع The 90th" : "With The 90th"}
+                  <div className="mt-3 rounded-xl border border-(--card-border-mint) bg-(--card-surface-mint) p-4">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-(--card-accent) px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white">
+                      <Check className="h-3 w-3" />
+                      <span>{isRtl ? "مع The 90th" : "With The 90th"}</span>
                     </span>
-                    <p className="mt-1 text-sm leading-relaxed text-(--text-primary)">
+                    <p className="mt-2 text-sm font-semibold leading-relaxed text-(--card-ink)">
                       {card.with90th}
                     </p>
                   </div>
@@ -248,30 +249,30 @@ export function LandingPage() {
               {copy.pillars.items.map((item) => (
                 <article
                   key={item.id}
-                  className="rounded-2xl border border-(--border-default) bg-(--bg-surface) p-6 transition hover:border-(--border-brand) sm:p-8"
-                  style={{ boxShadow: "var(--shadow-md)" }}
+                  className="rounded-2xl border border-(--card-border) bg-(--card-surface) p-6 transition hover:-translate-y-0.5 sm:p-8"
+                  style={{ boxShadow: "var(--card-shadow)" }}
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-(--border-default) bg-(--bg-surface-subtle)">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-(--card-border) bg-(--card-surface-subtle)">
                       <PillarIcon icon={item.icon} />
                     </div>
-                    <span className="rounded-full border border-(--border-default) bg-(--bg-surface-subtle) px-3 py-1 font-heading text-xs font-semibold text-(--text-secondary)">
+                    <span className="rounded-full border border-(--card-border) bg-(--card-surface-subtle) px-3 py-1 font-heading text-xs font-bold text-(--card-ink-secondary)">
                       {item.tag}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-xl font-bold text-(--text-primary)">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
+                  <h3 className="mt-5 text-xl font-bold text-(--card-ink)">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-(--card-ink-secondary)">
                     {item.description}
                   </p>
 
-                  <ul className="mt-5 space-y-2.5 border-t border-(--border-subtle) pt-5">
+                  <ul className="mt-5 space-y-2.5 border-t border-(--card-border) pt-5">
                     {item.highlights.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-2.5 text-sm text-(--text-primary)"
+                        className="flex items-start gap-2.5 text-sm font-medium text-(--card-ink)"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-(--text-muted)" />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-(--card-accent)" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -318,17 +319,17 @@ export function LandingPage() {
             </div>
 
             <div
-              className="mt-8 grid items-center gap-8 rounded-2xl border border-(--border-default) bg-(--bg-surface) p-6 sm:p-10 lg:grid-cols-12"
-              style={{ boxShadow: "var(--shadow-md)" }}
+              className="mt-8 grid items-center gap-8 rounded-2xl border border-(--card-border) bg-(--card-surface) p-6 sm:p-10 lg:grid-cols-12"
+              style={{ boxShadow: "var(--card-shadow)" }}
             >
               <div className="lg:col-span-8">
-                <span className="inline-block rounded-full border border-(--border-default) bg-(--bg-surface-subtle) px-3 py-1 text-xs font-semibold text-(--text-secondary)">
+                <span className="inline-block rounded-full border border-(--card-border-mint) bg-(--card-surface-mint) px-3 py-1 text-xs font-bold text-(--card-accent)">
                   {currentTab.badge}
                 </span>
-                <h3 className="mt-4 text-2xl font-bold text-(--text-primary)">
+                <h3 className="mt-4 text-2xl font-bold text-(--card-ink)">
                   {currentTab.headline}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-(--text-secondary) sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-(--card-ink-secondary) sm:text-base">
                   {currentTab.summary}
                 </p>
 
@@ -336,9 +337,9 @@ export function LandingPage() {
                   {currentTab.bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex items-start gap-2.5 rounded-xl border border-(--border-subtle) bg-(--bg-surface-subtle) p-3.5 text-sm text-(--text-primary)"
+                      className="flex items-start gap-2.5 rounded-xl border border-(--card-border) bg-(--card-surface-subtle) p-3.5 text-sm font-medium text-(--card-ink)"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-(--text-muted)" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-(--card-accent)" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -346,7 +347,7 @@ export function LandingPage() {
               </div>
 
               <div className="flex flex-col items-center justify-center lg:col-span-4">
-                <div className="rounded-3xl border border-(--border-default) bg-(--bg-surface-subtle) p-4">
+                <div className="rounded-3xl bg-(--bg-page) p-4 shadow-lg">
                   <div className="h-48 w-48 overflow-hidden rounded-2xl sm:h-56 sm:w-56">
                     <Image
                       src="/brand/the-90th-badge-neon.png"
@@ -381,12 +382,12 @@ export function LandingPage() {
               {copy.trust.items.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-(--border-default) bg-(--bg-surface) p-6 transition hover:border-(--border-brand)"
-                  style={{ boxShadow: "var(--shadow-md)" }}
+                  className="rounded-2xl border border-(--card-border) bg-(--card-surface) p-6 transition hover:-translate-y-0.5"
+                  style={{ boxShadow: "var(--card-shadow)" }}
                 >
-                  <ShieldCheck className="h-7 w-7 text-(--text-secondary)" />
-                  <h3 className="mt-4 text-base font-bold text-(--text-primary)">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
+                  <ShieldCheck className="h-7 w-7 text-(--card-accent)" />
+                  <h3 className="mt-4 text-base font-bold text-(--card-ink)">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-(--card-ink-secondary)">
                     {item.description}
                   </p>
                 </div>

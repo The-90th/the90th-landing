@@ -155,7 +155,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       titleStart: "كل كرة القدم المحلية في ",
       titleHighlight: "منصة واحدة",
       subtitle:
-        "The 90th بتجمع اللاعبين، أصحاب الملاعب، منظمي البطولات، الأكاديميات، المدربين، وأولياء الأمور في تجربة منظمة من أول حجز الساعة لحد التتويج بالبطولة.",
+        "من أول حجز ساعة لحد تتويج البطولة.. كل كرة القدم المحلية في مكان واحد.",
       primaryCta: "انضم لقائمة الإطلاق المبكر",
       secondaryCta: "اكتشف ماذا نقدم",
       stats: [
@@ -394,7 +394,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       titleStart: "Local Football, ",
       titleHighlight: "Finally Organized",
       subtitle:
-        "The 90th connects players, football pitch owners, tournament organizers, academies, coaches, and parents in one reliable platform — from booking a pitch to lifting the trophy.",
+        "From First Kickoff to Final Whistle — All Local Football in One Place.",
       primaryCta: "Join Early Access",
       secondaryCta: "Explore What We Do",
       stats: [

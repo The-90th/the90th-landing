@@ -33,18 +33,34 @@
   --brand-secondary: var(--color-turf-600);
   --brand-secondary-hover: var(--color-turf-700);
 
-  /* 3. Backgrounds (60% pitch dark, 30% neutral charcoal surfaces) */
+  /* 3. Backgrounds (60% dark stadium pitch, 30% crisp light card surfaces) */
   --bg-page: var(--color-pitch-950);
   --bg-page-alt: #0a2019;
-  --bg-surface: #151b19;
-  --bg-surface-subtle: #1e2623;
-  --bg-surface-elevated: #242e2a;
+  --bg-surface: #0f241c;
+  --bg-surface-subtle: #163026;
+  --bg-surface-elevated: #1c3a2e;
+
+  --card-surface: #0f241c;
+  --card-surface-subtle: #163026;
+  --card-surface-mint: rgb(22 163 74 / 12%);
+  --card-border: rgb(244 247 245 / 12%);
+  --card-border-mint: rgb(74 222 128 / 35%);
+  --card-ink: var(--color-off-white);
+  --card-ink-secondary: var(--color-gray-300);
+  --card-ink-muted: var(--color-gray-500);
+  --card-accent: var(--color-lime-500);
+  --card-shadow: 0 18px 40px rgb(0 0 0 / 40%), 0 0 0 1px rgb(244 247 245 / 6%);
+
   --nav-bg: rgb(7 25 20 / 92%);
 
   /* 4. Text */
   --text-primary: var(--color-off-white);
   --text-secondary: var(--color-gray-300);
   --text-muted: var(--color-gray-500);
+  --text-inverse: #071914;
+  --text-inverse-secondary: #283c33;
+  --badge-inverse-bg: #dcfce7;
+  --badge-inverse-text: #166534;
   --text-link: var(--color-lime-400);
 
   /* 5. Borders and focus */
