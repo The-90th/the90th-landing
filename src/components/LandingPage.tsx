@@ -69,7 +69,7 @@ export function LandingPage() {
           {/* Full-bleed animated stadium background */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <Image
-              src="/brand/the-90th-stadium-hero.png"
+              src="/brand/the-90th-football-beyond-the-game-01.png"
               alt=""
               fill
               sizes="100vw"
@@ -144,8 +144,8 @@ export function LandingPage() {
                 <div className="flex flex-col items-center text-center">
                   <div className="h-36 w-36 overflow-hidden rounded-3xl shadow-lg">
                     <Image
-                      src="/brand/the-90th-badge-neon.png"
-                      alt="The 90th Neon Badge"
+                      src="/brand/the-90th-square-brand-concept-03.png"
+                      alt="The 90th Football Emblem"
                       width={160}
                       height={160}
                       className="h-full w-full object-contain"
@@ -350,7 +350,7 @@ export function LandingPage() {
                 <div className="rounded-3xl bg-(--bg-page) p-4 shadow-lg">
                   <div className="h-48 w-48 overflow-hidden rounded-2xl sm:h-56 sm:w-56">
                     <Image
-                      src="/brand/the-90th-badge-neon.png"
+                      src="/brand/the-90th-square-brand-concept-03.png"
                       alt="The 90th Brand Identity"
                       width={240}
                       height={240}
@@ -413,8 +413,8 @@ export function LandingPage() {
               <div className="mt-8 flex items-center gap-4 rounded-2xl border border-(--border-default) bg-(--bg-surface) p-4">
                 <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl">
                   <Image
-                    src="/brand/the-90th-badge-neon.png"
-                    alt="The 90th App Icon"
+                    src="/brand/the-90th-square-brand-concept-03.png"
+                    alt="The 90th Football Emblem"
                     width={56}
                     height={56}
                     className="h-full w-full object-contain"
@@ -454,7 +454,7 @@ export function LandingPage() {
               <div className="flex items-center gap-3">
                 <div className="h-11 w-11 overflow-hidden rounded-xl">
                   <Image
-                    src="/brand/the-90th-badge-neon.png"
+                    src="/brand/the-90th-square-brand-concept-03.png"
                     alt="The 90th Emblem"
                     width={44}
                     height={44}

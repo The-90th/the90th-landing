@@ -55,8 +55,12 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/brand/the-90th-badge-neon.png",
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     title: "The 90th — Connected Football Ecosystem",
@@ -68,7 +72,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brand/the-90th-stadium-hero.png",
+        url: "/brand/the-90th-football-beyond-the-game-01.png",
         width: 1200,
         height: 630,
         alt: "The 90th — منظومة كرة القدم المتكاملة في مصر",
@@ -82,7 +86,7 @@ export const metadata: Metadata = {
     title: "The 90th | منصة كرة القدم المتكاملة",
     description:
       "كل كرة القدم المحلية في منصة واحدة — حجز ملاعب، بطولات، أكاديميات، ووديات.",
-    images: ["/brand/the-90th-stadium-hero.png"],
+    images: ["/brand/the-90th-football-beyond-the-game-01.png"],
   },
 };
 

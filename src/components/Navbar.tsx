@@ -30,7 +30,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
         >
           <div className="h-10 w-10 overflow-hidden rounded-xl">
             <Image
-              src="/brand/the-90th-badge-neon.png"
+              src="/brand/the-90th-square-brand-concept-03.png"
               alt="The 90th Emblem"
               width={40}
               height={40}

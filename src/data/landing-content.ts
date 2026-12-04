@@ -152,10 +152,10 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
     },
     hero: {
       eyebrow: "منظومة كرة القدم المتكاملة في مصر",
-      titleStart: "كل كرة القدم المحلية في ",
-      titleHighlight: "منصة واحدة",
+      titleStart: "من أول حجز ساعة لحد ",
+      titleHighlight: "تتويج البطولة.. كل كورة القدم المحلية في مكان واحد.",
       subtitle:
-        "من أول حجز ساعة لحد تتويج البطولة.. كل كرة القدم المحلية في مكان واحد.",
+        "The 90th بتجمع اللاعبين، أصحاب الملاعب، منظمي البطولات، الأكاديميات، المدربين، وأولياء الأمور في تجربة منظمة من أول حجز الساعة لحد التتويج بالبطولة.",
       primaryCta: "انضم لقائمة الإطلاق المبكر",
       secondaryCta: "اكتشف ماذا نقدم",
       stats: [
@@ -391,10 +391,10 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
     },
     hero: {
       eyebrow: "The Connected Football Ecosystem",
-      titleStart: "Local Football, ",
-      titleHighlight: "Finally Organized",
+      titleStart: "From First Kickoff to Final Whistle — ",
+      titleHighlight: "All Local Football in One Place.",
       subtitle:
-        "From First Kickoff to Final Whistle — All Local Football in One Place.",
+        "The 90th connects players, football pitch owners, tournament organizers, academies, coaches, and parents in one reliable platform — from booking a pitch to lifting the trophy.",
       primaryCta: "Join Early Access",
       secondaryCta: "Explore What We Do",
       stats: [
