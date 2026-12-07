@@ -31,6 +31,8 @@ export interface AudienceTab {
   summary: string;
   bullets: string[];
   badge: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface SocialLinkItem {
@@ -283,6 +285,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "players",
           label: "اللاعبون والفرق",
           badge: "للاعبين والكباتن",
+          image: "/brand/the-90th-players-teams.jpg",
+          imageAlt: "فريق كرة قدم من اللاعبين بقمصان The 90th داخل الملعب",
           headline: "احجز ملعبك في ثوانٍ وشارك مع فريقك في البطولات",
           summary:
             "قارن الأسعار والمرافق، اعرف سياسة الإلغاء والعربون قبل الدفع، واحفظ تاريخ فريقك ومشاركاته.",
@@ -297,6 +301,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "owners",
           label: "أصحاب الملاعب",
           badge: "للملاعب والطاقم",
+          image: "/brand/the-90th-pitch-owners.jpg",
+          imageAlt: "صاحب ملعب يتابع جدول الحجوزات من جهاز لوحي أمام ملعب مضاء",
           headline: "تحكم كامل في جدول ملعبك وعروضك بدون تضارب",
           summary:
             "حدّد أسعارك وساعات عملك وعروضك الممولة، استقبل حجوزات اللاعبين والبطولات والأكاديميات، وفوّض طاقمك بصلاحيات محددة.",
@@ -311,6 +317,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "organizers",
           label: "منظمو البطولات",
           badge: "للمنظمين",
+          image: "/brand/the-90th-tournament-organizers.jpg",
+          imageAlt: "كأس البطولة الذهبي مع جدول الأدوار الإقصائية في الخلفية",
           headline: "بطولة احترافية من التسجيل وحتى منصة التتويج",
           summary:
             "لا يُشترط امتلاك ملعب لتنظيم بطولة. انسّق المواعيد مع أصحاب الملاعب، واقفل القوانين مع صافرة البداية.",
@@ -325,6 +333,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "academies",
           label: "الأكاديميات وأولياء الأمور",
           badge: "للأكاديميات والعائلات",
+          image: "/brand/the-90th-academies-parents.jpg",
+          imageAlt: "مدرب أكاديمية The 90th يتحدث مع ناشئين مبتسمين في الملعب",
           headline: "إدارة منظمة للتدريبات والالتحاق مع أمان كامل للأطفال",
           summary:
             "ندعم المدرب المستقل والأكاديمية الكبيرة في إدارة المجموعات والوديات، مع تحكم كامل لولي الأمر في ملف الطفل.",
@@ -339,6 +349,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "merchants",
           label: "المتاجر الرياضية",
           badge: "للتجار والبائعين",
+          image: "/brand/the-90th-sports-stores.jpg",
+          imageAlt: "متجر مستلزمات رياضية يعرض أطقم وكرات وأحذية كرة قدم تحمل شعار The 90th",
           headline: "اعرض منتجاتك الرياضية لجمهور كرة القدم في مكان واحد",
           summary:
             "قدّم طلب انضمام كمتجر معتمد، وأدر منتجاتك ومقاساتك ومخزونك وشحن طلباتك بصلاحيات خاصة بمتجرك فقط.",
@@ -555,6 +567,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "players",
           label: "Players & Teams",
           badge: "For Players & Captains",
+          image: "/brand/the-90th-players-teams.jpg",
+          imageAlt: "Football squad huddled in black and lime The 90th jerseys under stadium lights",
           headline: "Book faster, avoid surprises, and build a lasting team record",
           summary:
             "See exact pricing and cancellation terms upfront, book recurring games, and enter tournaments with a durable team profile.",
@@ -569,6 +583,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "owners",
           label: "Pitch Owners",
           badge: "For Venues & Staff",
+          image: "/brand/the-90th-pitch-owners.jpg",
+          imageAlt: "Pitch owner managing live bookings on a tablet overlooking an illuminated pitch",
           headline: "Maximize utilization with offers and conflict-free control",
           summary:
             "Configure pricing, owner-funded promotions, durations, confirmation modes, and payment rules, and delegate daily operations safely to staff.",
@@ -583,6 +599,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "organizers",
           label: "Tournament Organizers",
           badge: "For Organizers",
+          image: "/brand/the-90th-tournament-organizers.jpg",
+          imageAlt: "Golden championship trophy with tournament knockout brackets in the background",
           headline: "Run credible tournaments from registration to final whistle",
           summary:
             "Organize competitions independently of pitch ownership, lock rules at kickoff, and publish live standings effortlessly.",
@@ -597,6 +615,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "academies",
           label: "Academies & Parents",
           badge: "For Academies & Families",
+          image: "/brand/the-90th-academies-parents.jpg",
+          imageAlt: "The 90th academy coach smiling and speaking with youth players on the pitch",
           headline: "Structured coaching operations with guardian-first child safety",
           summary:
             "Supports both independent coaches and multi-coach academies, while parents stay in control of their child's profile and schedule.",
@@ -611,6 +631,8 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           id: "merchants",
           label: "Sports Merchants",
           badge: "For Stores & Vendors",
+          image: "/brand/the-90th-sports-stores.jpg",
+          imageAlt: "Sports store displaying The 90th kits, footballs, and boots on illuminated racks",
           headline: "Reach active players, teams, and academies in one marketplace",
           summary:
             "Apply for store verification, manage your listings, variants, pricing, and stock, and fulfill orders with clear store-scoped permissions.",

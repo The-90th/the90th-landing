@@ -449,7 +449,7 @@ export function LandingPage() {
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={currentTab.id}
-                    className="lg:col-span-8"
+                    className="lg:col-span-7"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
@@ -479,18 +479,37 @@ export function LandingPage() {
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="flex flex-col items-center justify-center lg:col-span-4">
-                  <div className="rounded-3xl bg-(--bg-page) p-4 shadow-lg">
-                    <div className="h-48 w-48 overflow-hidden rounded-2xl sm:h-56 sm:w-56">
+                <div className="lg:col-span-5">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={currentTab.image}
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.28, ease: EASE }}
+                      className="relative aspect-video w-full overflow-hidden rounded-2xl border border-(--border-brand)/40 bg-(--bg-page) shadow-lg"
+                    >
                       <Image
-                        src="/brand/the-90th-neon-football-emblem.png"
-                        alt="The 90th Brand Identity"
-                        width={240}
-                        height={240}
-                        className="h-full w-full object-contain"
+                        src={currentTab.image}
+                        alt={currentTab.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 42vw"
+                        className="object-cover object-center"
                       />
-                    </div>
-                  </div>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
+                      />
+                      <div className="pointer-events-none absolute inset-x-4 bottom-3 flex items-center justify-between gap-2">
+                        <span className="rounded-full border border-(--card-border-mint) bg-black/70 px-3 py-1 text-xs font-bold text-(--brand-primary) backdrop-blur-sm">
+                          {currentTab.label}
+                        </span>
+                        <span className="font-heading text-[11px] font-bold tracking-wider text-white/80">
+                          THE 90TH
+                        </span>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </div>
             </Reveal>
