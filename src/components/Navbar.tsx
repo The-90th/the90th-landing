@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import { Globe, Menu, X } from "lucide-react";
 import type { LandingCopy, Locale } from "@/data/landing-content";
+import { EASE } from "./motion/Reveal";
 
 interface NavbarProps {
   locale: Locale;
@@ -11,8 +13,45 @@ interface NavbarProps {
   onToggleLocale: () => void;
 }
 
+const SCROLL_THRESHOLD = 10;
+const TOP_RESTORE = 24;
+
 export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollY.current;
+
+      if (currentY <= TOP_RESTORE) {
+        setHidden(false);
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      if (Math.abs(delta) < SCROLL_THRESHOLD) {
+        return;
+      }
+
+      setHidden(delta > 0);
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  // Never hide while the mobile menu is open
+  const shouldHide = hidden && !mobileOpen;
 
   const links = [
     { href: "#about", label: copy.about },
@@ -22,12 +61,15 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-(--border-default) bg-(--nav-bg) backdrop-blur-md">
+    <motion.header
+      data-nav-hidden={shouldHide ? "true" : "false"}
+      className="sticky top-0 z-40 border-b border-(--border-default) bg-(--nav-bg) backdrop-blur-md"
+      initial={false}
+      animate={{ y: shouldHide ? "-100%" : "0%" }}
+      transition={{ duration: 0.28, ease: EASE }}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <a
-          href="#"
-          className="flex items-center gap-3 rounded-lg"
-        >
+        <a href="#" className="flex items-center gap-3 rounded-lg">
           <div className="h-10 w-10 overflow-hidden rounded-xl">
             <Image
               src="/brand/the-90th-neon-football-emblem.png"
@@ -53,7 +95,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-(--text-secondary) transition-colors hover:text-(--text-link)"
+              className="nav-link text-sm font-medium text-(--text-secondary) transition-colors hover:text-(--text-link)"
             >
               {link.label}
             </a>
@@ -73,7 +115,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
 
           <a
             href="#waitlist"
-            className="rounded-xl bg-(--action-primary-bg) px-4 py-2 text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
+            className="cta-primary rounded-xl bg-(--action-primary-bg) px-4 py-2 text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
             style={{ boxShadow: "var(--shadow-brand)" }}
           >
             {copy.cta}
@@ -95,6 +137,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
             className="rounded-lg border border-(--border-default) p-2 text-(--text-primary) hover:border-(--border-brand) hover:text-(--text-link) cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -102,29 +145,38 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="border-t border-(--border-default) bg-(--bg-surface) px-4 py-4 md:hidden">
-          <nav className="flex flex-col gap-3">
-            {links.map((link) => (
+      <AnimatePresence initial={false}>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-nav"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className="overflow-hidden border-t border-(--border-default) bg-(--bg-surface) md:hidden"
+          >
+            <nav className="flex flex-col gap-3 px-4 py-4">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-lg px-2 py-1.5 text-sm font-medium text-(--text-secondary) hover:bg-(--bg-surface-subtle) hover:text-(--text-link)"
+                >
+                  {link.label}
+                </a>
+              ))}
               <a
-                key={link.href}
-                href={link.href}
+                href="#waitlist"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-2 py-1.5 text-sm font-medium text-(--text-secondary) hover:bg-(--bg-surface-subtle) hover:text-(--text-link)"
+                className="cta-primary mt-2 rounded-xl bg-(--action-primary-bg) px-4 py-2.5 text-center text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
               >
-                {link.label}
+                {copy.cta}
               </a>
-            ))}
-            <a
-              href="#waitlist"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 rounded-xl bg-(--action-primary-bg) px-4 py-2.5 text-center text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
-            >
-              {copy.cta}
-            </a>
-          </nav>
-        </div>
-      )}
-    </header>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

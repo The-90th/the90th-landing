@@ -169,3 +169,85 @@ html[lang="en"] body {
 .hero-stadium-background {
   transform: scale(1.03);
 }
+
+/* Micro-interactions — pointer devices only to avoid sticky hover on touch */
+@media (hover: hover) and (pointer: fine) {
+  .cta-primary {
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease;
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgb(148 224 40 / 28%);
+  }
+
+  .cta-primary:hover .cta-arrow {
+    transform: translateX(var(--cta-arrow-nudge, -3px));
+  }
+
+  html[lang="en"] .cta-primary:hover .cta-arrow {
+    --cta-arrow-nudge: 3px;
+  }
+
+  .premium-card {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .premium-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 22px 48px rgb(0 0 0 / 45%),
+      0 0 0 1px rgb(148 224 40 / 12%);
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1.5px;
+    background: var(--brand-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.status-pulse {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+}
+
+/* Keep content visible when scripting is unavailable */
+@media (scripting: none) {
+  [style*="opacity:0"],
+  [style*="opacity: 0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
