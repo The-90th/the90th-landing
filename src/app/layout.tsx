@@ -32,20 +32,22 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://the90th.com"),
-  title: "The 90th | منصة كرة القدم المتكاملة — حجز ملاعب، بطولات، وأكاديميات",
+  title: "The 90th | منصة كرة القدم المتكاملة — حجز ملاعب، بطولات، أكاديميات، ومتجر رياضي",
   description:
-    "منصة مصرية متكاملة تربط اللاعبين وأصحاب الملاعب ومنظمي البطولات والأكاديميات والمدربين وأولياء الأمور في تجربة منظمة وموثوقة.",
+    "منصة مصرية متكاملة تربط اللاعبين وأصحاب الملاعب ومنظمي البطولات والأكاديميات والمدربين وأولياء الأمور والتجار الرياضيين في تجربة منظمة وموثوقة.",
   keywords: [
     "حجز ملاعب",
     "كرة قدم مصر",
     "تنظيم بطولات",
     "أكاديميات كرة قدم",
+    "متجر رياضي",
     "ملاعب خماسي",
     "ملاعب سباعي",
     "The 90th",
     "football pitch booking Egypt",
     "tournament management Egypt",
     "football academy Egypt",
+    "football marketplace Egypt",
   ],
   alternates: {
     canonical: "/",
@@ -65,7 +67,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The 90th — Connected Football Ecosystem",
     description:
-      "Pitch Discovery & Booking, Tournament Management, Football Academies, and Friendly Matches in one platform.",
+      "Pitch Discovery & Booking, Tournament Management, Football Academies, Friendly Matches, and Sports Marketplace in one platform.",
     url: "/",
     siteName: "The 90th",
     locale: "ar_EG",
@@ -85,7 +87,7 @@ export const metadata: Metadata = {
     creator: "@the90th_app",
     title: "The 90th | منصة كرة القدم المتكاملة",
     description:
-      "كل كرة القدم المحلية في منصة واحدة — حجز ملاعب، بطولات، أكاديميات، ووديات.",
+      "كل كرة القدم المحلية في منصة واحدة — حجز ملاعب، بطولات، أكاديميات، وديات، ومتجر رياضي.",
     images: ["/brand/the-90th-football-beyond-the-game-01.png"],
   },
 };

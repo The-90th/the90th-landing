@@ -6,6 +6,7 @@ const ALLOWED_ROLES = new Set([
   "tournament_organizer",
   "academy_coach",
   "parent",
+  "merchant",
 ]);
 
 interface WaitlistPayload {

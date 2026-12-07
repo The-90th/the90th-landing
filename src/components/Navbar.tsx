@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Globe, Menu, X } from "lucide-react";
 import type { LandingCopy, Locale } from "@/data/landing-content";
+import { scrollToSection } from "@/lib/smooth-scroll";
 import { EASE } from "./motion/Reveal";
 
 interface NavbarProps {
@@ -20,6 +21,23 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastScrollY = useRef(0);
+  const mobileNavRef = useRef<HTMLDivElement>(null);
+
+  const handleNavClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeMobile = false,
+  ) => {
+    const collapseOffsetPx = closeMobile
+      ? (mobileNavRef.current?.offsetHeight ?? 0)
+      : 0;
+    if (closeMobile) {
+      setMobileOpen(false);
+    }
+    if (scrollToSection(href, { collapseOffsetPx })) {
+      event.preventDefault();
+    }
+  };
 
   useEffect(() => {
     lastScrollY.current = window.scrollY;
@@ -68,8 +86,15 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
       animate={{ y: shouldHide ? "-100%" : "0%" }}
       transition={{ duration: 0.28, ease: EASE }}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <a href="#" className="flex items-center gap-3 rounded-lg">
+      <div
+        data-navbar-bar
+        className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8"
+      >
+        <a
+          href="#"
+          onClick={(e) => handleNavClick(e, "#", mobileOpen)}
+          className="flex items-center gap-3 rounded-lg"
+        >
           <div className="h-10 w-10 overflow-hidden rounded-xl">
             <Image
               src="/brand/the-90th-neon-football-emblem.png"
@@ -95,6 +120,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
               className="nav-link text-sm font-medium text-(--text-secondary) transition-colors hover:text-(--text-link)"
             >
               {link.label}
@@ -115,6 +141,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
 
           <a
             href="#waitlist"
+            onClick={(e) => handleNavClick(e, "#waitlist")}
             className="cta-primary rounded-xl bg-(--action-primary-bg) px-4 py-2 text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
             style={{ boxShadow: "var(--shadow-brand)" }}
           >
@@ -148,6 +175,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
       <AnimatePresence initial={false}>
         {mobileOpen && (
           <motion.div
+            ref={mobileNavRef}
             key="mobile-nav"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -160,7 +188,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleNavClick(e, link.href, true)}
                   className="rounded-lg px-2 py-1.5 text-sm font-medium text-(--text-secondary) hover:bg-(--bg-surface-subtle) hover:text-(--text-link)"
                 >
                   {link.label}
@@ -168,7 +196,7 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
               ))}
               <a
                 href="#waitlist"
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleNavClick(e, "#waitlist", true)}
                 className="cta-primary mt-2 rounded-xl bg-(--action-primary-bg) px-4 py-2.5 text-center text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
               >
                 {copy.cta}

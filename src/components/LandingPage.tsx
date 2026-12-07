@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
@@ -16,6 +16,7 @@ import {
   GraduationCap,
   Mail,
   ShieldCheck,
+  ShoppingBag,
   Sparkles,
   Swords,
   Trophy,
@@ -30,6 +31,7 @@ import {
 import { Navbar } from "./Navbar";
 import { SocialLinks } from "./SocialLinks";
 import { WaitlistForm } from "./WaitlistForm";
+import { scrollToSection } from "@/lib/smooth-scroll";
 import { EASE, Reveal, RevealGroup, RevealItem } from "./motion/Reveal";
 
 const heroContainer = {
@@ -79,6 +81,8 @@ function PillarIcon({ icon }: { icon: PillarItem["icon"] }) {
       return <GraduationCap className={iconClass} />;
     case "swords":
       return <Swords className={iconClass} />;
+    case "shopping-bag":
+      return <ShoppingBag className={iconClass} />;
   }
 }
 
@@ -129,6 +133,12 @@ export function LandingPage() {
   const copy = LANDING_COPY[locale];
   const isRtl = locale === "ar";
   const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+
+  const handleAnchorClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (scrollToSection(href)) {
+      event.preventDefault();
+    }
+  };
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -192,6 +202,7 @@ export function LandingPage() {
                 >
                   <a
                     href="#waitlist"
+                    onClick={(e) => handleAnchorClick(e, "#waitlist")}
                     className="cta-primary group inline-flex items-center gap-2 rounded-xl bg-(--action-primary-bg) px-6 py-3.5 text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
                     style={{ boxShadow: "var(--shadow-brand)" }}
                   >
@@ -200,6 +211,7 @@ export function LandingPage() {
                   </a>
                   <a
                     href="#pillars"
+                    onClick={(e) => handleAnchorClick(e, "#pillars")}
                     className="inline-flex items-center gap-2 rounded-xl border border-(--border-default) bg-(--bg-surface)/85 px-6 py-3.5 text-sm font-semibold text-(--text-primary) backdrop-blur-sm transition hover:bg-(--action-secondary-hover) hover:border-(--border-brand)"
                   >
                     <span>{copy.hero.secondaryCta}</span>
@@ -244,8 +256,8 @@ export function LandingPage() {
                     </p>
                     <p className="mt-1 text-xs text-(--text-muted)">
                       {isRtl
-                        ? "حجز ملاعب • بطولات • أكاديميات • وديات"
-                        : "Bookings • Tournaments • Academies • Friendlies"}
+                        ? "حجز ملاعب • بطولات • أكاديميات • وديات • متجر رياضي"
+                        : "Bookings • Tournaments • Academies • Friendlies • Marketplace"}
                     </p>
                   </div>
 
@@ -287,7 +299,7 @@ export function LandingPage() {
               </p>
             </Reveal>
 
-            <RevealGroup className="mt-12 grid gap-6 md:grid-cols-3">
+            <RevealGroup className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {copy.about.cards.map((card) => (
                 <RevealItem key={card.title}>
                   <div
@@ -324,7 +336,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4 CORE PILLARS */}
+        {/* 5 CORE PILLARS */}
         <section
           id="pillars"
           className="border-b border-(--border-default) bg-(--bg-page) py-16 sm:py-24"
@@ -342,9 +354,17 @@ export function LandingPage() {
               </p>
             </Reveal>
 
-            <RevealGroup className="mt-12 grid gap-6 md:grid-cols-2">
-              {copy.pillars.items.map((item) => (
-                <RevealItem key={item.id} as="article">
+            <RevealGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+              {copy.pillars.items.map((item, index) => (
+                <RevealItem
+                  key={item.id}
+                  as="article"
+                  className={
+                    index < 2
+                      ? "lg:col-span-3"
+                      : "lg:col-span-2"
+                  }
+                >
                   <div
                     className="premium-card h-full rounded-2xl border border-(--card-border) bg-(--card-surface) p-6 sm:p-8"
                     style={{ boxShadow: "var(--card-shadow)" }}
@@ -567,8 +587,8 @@ export function LandingPage() {
                   </p>
                   <p className="mt-0.5 text-xs text-(--text-secondary)">
                     {isRtl
-                      ? "الويب • الموبايل • لوحة إدارة الملاعب والأكاديميات"
-                      : "Web • Mobile • Venue & Academy Operations"}
+                      ? "الويب • الموبايل • لوحة إدارة الملاعب والأكاديميات والمتاجر"
+                      : "Web • Mobile • Venue, Academy & Store Operations"}
                   </p>
                 </div>
               </div>
@@ -636,22 +656,38 @@ export function LandingPage() {
               </h4>
               <ul className="mt-3 space-y-2 text-sm text-(--text-secondary)">
                 <li>
-                  <a href="#about" className="hover:text-(--text-link)">
+                  <a
+                    href="#about"
+                    onClick={(e) => handleAnchorClick(e, "#about")}
+                    className="hover:text-(--text-link)"
+                  >
                     {copy.nav.about}
                   </a>
                 </li>
                 <li>
-                  <a href="#pillars" className="hover:text-(--text-link)">
+                  <a
+                    href="#pillars"
+                    onClick={(e) => handleAnchorClick(e, "#pillars")}
+                    className="hover:text-(--text-link)"
+                  >
                     {copy.nav.pillars}
                   </a>
                 </li>
                 <li>
-                  <a href="#roles" className="hover:text-(--text-link)">
+                  <a
+                    href="#roles"
+                    onClick={(e) => handleAnchorClick(e, "#roles")}
+                    className="hover:text-(--text-link)"
+                  >
                     {copy.nav.roles}
                   </a>
                 </li>
                 <li>
-                  <a href="#waitlist" className="hover:text-(--text-link)">
+                  <a
+                    href="#waitlist"
+                    onClick={(e) => handleAnchorClick(e, "#waitlist")}
+                    className="hover:text-(--text-link)"
+                  >
                     {copy.nav.cta}
                   </a>
                 </li>

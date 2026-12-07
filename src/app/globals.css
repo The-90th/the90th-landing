@@ -113,6 +113,10 @@ html {
   scrollbar-width: thin;
 }
 
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 html::-webkit-scrollbar {
   width: 10px;
   height: 10px;

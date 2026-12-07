@@ -1,13 +1,19 @@
 export type Locale = "ar" | "en";
 
-export type AudienceRoleId = "players" | "owners" | "organizers" | "academies";
+export type AudienceRoleId =
+  | "players"
+  | "owners"
+  | "organizers"
+  | "academies"
+  | "merchants";
 
 export type WaitlistRole =
   | "player"
   | "pitch_owner"
   | "tournament_organizer"
   | "academy_coach"
-  | "parent";
+  | "parent"
+  | "merchant";
 
 export interface PillarItem {
   id: string;
@@ -15,7 +21,7 @@ export interface PillarItem {
   title: string;
   description: string;
   highlights: string[];
-  icon: "calendar" | "trophy" | "graduation" | "swords";
+  icon: "calendar" | "trophy" | "graduation" | "swords" | "shopping-bag";
 }
 
 export interface AudienceTab {
@@ -155,11 +161,11 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       titleStart: "من أول حجز ساعة لحد ",
       titleHighlight: "تتويج البطولة.. كل كورة القدم المحلية في مكان واحد.",
       subtitle:
-        "The 90th بتجمع اللاعبين، أصحاب الملاعب، منظمي البطولات، الأكاديميات، المدربين، وأولياء الأمور في تجربة منظمة من أول حجز الساعة لحد التتويج بالبطولة.",
+        "The 90th بتجمع اللاعبين، أصحاب الملاعب، منظمي البطولات، الأكاديميات، المدربين، أولياء الأمور، والتجار الرياضيين في تجربة منظمة من أول حجز الساعة لحد التتويج بالبطولة وتجهيز الفريق.",
       primaryCta: "انضم لقائمة الإطلاق المبكر",
       secondaryCta: "اكتشف ماذا نقدم",
       stats: [
-        { value: "4", label: "محاور مترابطة في الإطلاق الأول" },
+        { value: "5", label: "محاور متكاملة في الإطلاق الأول" },
         { value: "0", label: "تضارب في مواعيد الملاعب" },
         { value: "1", label: "حساب واحد لكل أدوارك" },
       ],
@@ -170,12 +176,12 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
     about: {
       eyebrow: "من نحن ولماذا The 90th؟",
       title: "بنحوّل الفوضى اليومية في تنظيم الكرة إلى تجربة احترافية وواضحة",
-      body: "الكرة في الشارع والأكاديميات والدورات الرمضانية والمحلية محتاجة نظام يريح الجميع. بدل رسائل واتساب المتفرقة، وتضارب الحجوزات، وجداول الورق في البطولات، The 90th بتوفر بنية واحدة موثوقة تحفظ وقت اللاعب ومجهود صاحب الملعب وحقوق المنظم وولي الأمر.",
+      body: "الكرة في الشارع والأكاديميات والدورات الرمضانية والمحلية محتاجة نظام يريح الجميع. بدل رسائل واتساب المتفرقة، وتضارب الحجوزات، وجداول الورق في البطولات، The 90th بتوفر بنية واحدة موثوقة تحفظ وقت اللاعب ومجهود صاحب الملعب وحقوق المنظم وولي الأمر والتاجر الرياضي.",
       cards: [
         {
           title: "الحجوزات وتوافر الملاعب",
           before: "مكالمات متكررة، أسئلة عن السعر والمواعيد الفاضية، واحتمال حجز نفس الساعة مرتين.",
-          with90th: "عرض لحظي للمواعيد والأسعار، حجز مؤقت محمي من التضارب، وسياسات دفع وإلغاء واضحة.",
+          with90th: "عرض لحظي للمواعيد والأسعار والعروض الممولة من المالك، حجز مؤقت محمي من التضارب، وتنبيهات قبل المواعيد.",
         },
         {
           title: "تنظيم البطولات",
@@ -185,25 +191,30 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
         {
           title: "الأكاديميات والمباريات الودية",
           before: "متابعة اشتراكات وحضور الأطفال برسائل عشوائية وصعوبة إيجاد مباريات ودية مناسبة.",
-          with90th: "مجموعات تدريب بقيادة ولي الأمر، متابعة الحضور، وتنسيق وديات حسب السن والمستوى.",
+          with90th: "مجموعات تدريب بقيادة ولي الأمر، وتنسيق وديات للفرق والأكاديميات (أو فريق ضد أكاديمية) حسب السن والمستوى.",
+        },
+        {
+          title: "المتجر الرياضي والمستلزمات",
+          before: "بحث متفرق عن أطقم، كور، أو معدات تدريب بدون متابعة واضحة للطلب أو توثيق للبائعين.",
+          with90th: "متاجر رياضية معتمدة متعددة البائعين، أسعار ومقاسات ومخزون واضح، ومتابعة لحالة الطلب والتوصيل.",
         },
       ],
     },
     pillars: {
       eyebrow: "ماذا نقدم",
-      title: "أربع قدرات مترابطة على جدول ملاعب واحد",
+      title: "خمس قدرات مترابطة في منظومة كرة قدم واحدة",
       subtitle:
-        "كل خدمة مبنية لتتكامل مع الباقي — مواعيد البطولات وتدريبات الأكاديميات والوديات كلها تحترم نفس قواعد التوفر والحجز.",
+        "كل خدمة مبنية لتتكامل مع الباقي — حجوزات الملاعب والعروض، البطولات، الأكاديميات، الوديات، والمتجر الرياضي تحت حساب واحد وصلاحيات معزولة.",
       items: [
         {
           id: "booking",
-          tag: "F01 & F02",
+          tag: "F01 · F02 · F05",
           title: "استكشاف وحجز الملاعب",
           description:
-            "تصفح الملاعب حسب المنطقة والسعر والنوع، واحجز جلسة واحدة أو جدولاً أسبوعياً متكرراً بشفافية كاملة في السعر والدفع.",
+            "تصفح الملاعب حسب المنطقة والسعر والنوع، واستفد من عروض أصحاب الملاعب بشفافية كاملة في السعر والدفع والحجز المتكرر.",
           highlights: [
-            "تأكيد فوري أو بموافقة المالك حسب إعداد الملعب",
-            "حماية حصرية للموعد لمنع الحجز المزدوج",
+            "تأكيد فوري أو بموافقة المالك مع تذكيرات قبل انتهاء المهلة",
+            "حماية حصرية للموعد لمنع الحجز المزدوج وعروض ممولة من المالك",
             "دفع أونلاين كامل، عربون، أو الدفع في الملعب",
           ],
           icon: "calendar",
@@ -239,13 +250,26 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           tag: "F07",
           title: "تنسيق المباريات الودية",
           description:
-            "ابحث عن أكاديمية أو فريق منافس في نفس منطقتك وفئتك العمرية واتفق على الموعد والملعب مباشرة بدون إنشاء بطولة.",
+            "نسّق مباريات ودية بين الفرق العادية، بين الأكاديميات، أو بين فريق وأكاديمية في منطقتك وعلى ملعب محجوز بدون تعقيد.",
           highlights: [
-            "فلترة حسب المنطقة، الفئة العمرية، والمستوى",
+            "يدعم فريق ضد فريق، أكاديمية ضد أكاديمية، وفريق ضد أكاديمية",
             "إرسال طلب، قبول، رفض، أو اقتراح بديل",
             "تأكيد الملعب عبر نظام الحجز المشترك",
           ],
           icon: "swords",
+        },
+        {
+          id: "marketplace",
+          tag: "Multi-Vendor",
+          title: "المتجر الرياضي متعدد البائعين",
+          description:
+            "اكتشف واطلب الكرات، الأطقم، الشنط، الواقيات، ومعدات التدريب والفرق من متاجر وتجار رياضيين معتمدين بعد المراجعة.",
+          highlights: [
+            "مراجعة واعتماد التاجر قبل عرض المتجر والمنتجات للجمهور",
+            "إدارة البائع للأسعار والمقاسات والمخزون والشحن والتوصيل",
+            "تتبع واضح لحالة الطلب وفصل مالي كامل عن حجوزات الملاعب",
+          ],
+          icon: "shopping-bag",
         },
       ],
     },
@@ -263,23 +287,23 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           summary:
             "قارن الأسعار والمرافق، اعرف سياسة الإلغاء والعربون قبل الدفع، واحفظ تاريخ فريقك ومشاركاته.",
           bullets: [
-            "استكشاف الملاعب بالمنطقة، الميعاد، السعر، ونوع الملعب",
-            "حجوزات فردية أو أسبوعية متكررة لفرقتك الثابتة",
-            "تقييمات حقيقية مبنية على تأكيد الحضور الفعلي",
-            "متابعة جدول بطولاتك والنتائج والترتيب لحظياً",
+            "استكشاف الملاعب وعروض الملاك بالمنطقة، الميعاد، السعر، ونوع الملعب",
+            "حجوزات فردية أو أسبوعية متكررة وتنسيق مباريات ودية لفرقتك",
+            "مستويات ولاء مستقبليّة (حريف • مايسترو • أسطورة) على الحجوزات المدفوعة والمكتملة عند تفعيل البرنامج",
+            "تقييمات حقيقية مبنية على تأكيد الحضور الفعلي، وشراء مستلزمات الكرة من تجار معتمدين",
           ],
         },
         {
           id: "owners",
           label: "أصحاب الملاعب",
           badge: "للملاعب والطاقم",
-          headline: "تحكم كامل في جدول ملعبك وزيادة الإشغال بدون تضارب",
+          headline: "تحكم كامل في جدول ملعبك وعروضك بدون تضارب",
           summary:
-            "حدّد أسعارك وساعات عملك، استقبل حجوزات اللاعبين والبطولات والأكاديميات، وفوّض طاقمك بصلاحيات محددة.",
+            "حدّد أسعارك وساعات عملك وعروضك الممولة، استقبل حجوزات اللاعبين والبطولات والأكاديميات، وفوّض طاقمك بصلاحيات محددة.",
           bullets: [
-            "اختيار التأكيد الفوري أو مراجعة الطلبات بموعد نهائي واضح",
-            "تحديد سياسة الدفع (في الملعب / عربون / دفع كامل أونلاين)",
-            "تعيين موظفين لإدارة الحجوزات بدون كشف الإعدادات المالية الحساسة",
+            "اختيار التأكيد الفوري أو مراجعة الطلبات مع تذكيرات قبل المهلة",
+            "إنشاء عروض وخصومات ممولة من المالك لمواعيد أو ملاعب محددة",
+            "تحديد سياسة الدفع (في الملعب / عربون / دفع كامل أونلاين) وتفويض الطاقم بأمان",
             "حماية من الـ Double Booking وتتبع الحضور والتقارير",
           ],
         },
@@ -308,7 +332,21 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
             "ملف احترافي للأكاديمية يعرض الفئات العمرية والمدربين والرسوم",
             "تقديم طلب التحاق للطفل ومتابعة الجدول والحضور من حساب ولي الأمر",
             "حجز مواعيد التدريب المتكررة عبر نفس جدول الملاعب",
-            "تنظيم مباريات ودية مع أكاديميات مناسبة في السن والمستوى",
+            "تنظيم مباريات ودية مع أكاديميات أو فرق مناسبة حسب الضوابط المعتمدة",
+          ],
+        },
+        {
+          id: "merchants",
+          label: "المتاجر الرياضية",
+          badge: "للتجار والبائعين",
+          headline: "اعرض منتجاتك الرياضية لجمهور كرة القدم في مكان واحد",
+          summary:
+            "قدّم طلب انضمام كمتجر معتمد، وأدر منتجاتك ومقاساتك ومخزونك وشحن طلباتك بصلاحيات خاصة بمتجرك فقط.",
+          bullets: [
+            "مراجعة واعتماد طلب التاجر قبل إتاحة المتجر والمنتجات للجمهور",
+            "إدارة كاملة للمنتجات، المقاسات/الألوان، الأسعار، والمخزون",
+            "استقبال الطلبات وإدارة التجهيز والشحن وتحديثات التوصيل",
+            "صلاحيات معزولة لمتجرك فقط دون التداخل مع إدارة الملاعب أو البطولات",
           ],
         },
       ],
@@ -325,14 +363,14 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
             "البطولات والأكاديميات والوديات والحجوزات العادية تمر جميعها عبر نظام تحقق خادمي صارم يمنع تعارض المواعيد.",
         },
         {
-          title: "حماية مالية وشفافية",
+          title: "حماية مالية وفصل واضح",
           description:
-            "فصل تام بين حالة الحجز وحالة الدفع، وحساب الأسعار من السيرفر مع حفظ لقطة السعر وتوثيق كل معاملة.",
+            "فصل تام بين حالة الحجز وحالة الدفع، وحساب الأسعار من السيرفر، مع فصل محاسبي بين عروض الملاك، الولاء، وطلبات المتجر.",
         },
         {
           title: "صلاحيات دقيقة لكل مورد",
           description:
-            "صلاحيات مالك الملعب مستقلة عن منظم البطولة وعن مدير الأكاديمية، مع سجل تدقيق (Audit Log) للقرارات المهمة.",
+            "صلاحيات مالك الملعب ومنظم البطولة ومدير الأكاديمية والتاجر المعتمد معزولة تماماً، مع سجل تدقيق (Audit Log) للقرارات المهمة.",
         },
         {
           title: "خصوصية وأمان الأطفال",
@@ -353,6 +391,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
         { id: "tournament_organizer", label: "منظم بطولات" },
         { id: "academy_coach", label: "أكاديمية / مدرب" },
         { id: "parent", label: "ولي أمر" },
+        { id: "merchant", label: "تاجر / متجر رياضي" },
       ],
       nameLabel: "الاسم الكامل",
       namePlaceholder: "مثال: أحمد محمود",
@@ -361,7 +400,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       cityLabel: "المدينة / المنطقة",
       cityPlaceholder: "مثال: القاهرة — مدينة نصر",
       notesLabel: "ملاحظة (اختياري)",
-      notesPlaceholder: "عدد الملاعب، اسم الأكاديمية، أو نوع البطولات التي تنظمها...",
+      notesPlaceholder: "عدد الملاعب، اسم الأكاديمية، نوع البطولات، أو المنتجات الرياضية...",
       submit: "سجّل في قائمة الانتظار",
       submitting: "جاري التسجيل...",
       successTitle: "تم تسجيل اهتمامك بنجاح!",
@@ -372,7 +411,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       privacyNote: "بياناتك تُستخدم فقط للتواصل بخصوص إطلاق The 90th ولن يتم مشاركتها مع أي طرف ثالث.",
     },
     footer: {
-      tagline: "منظومة كرة القدم المتكاملة — حجز الملاعب، البطولات، الأكاديميات، والمباريات الودية.",
+      tagline: "منظومة كرة القدم المتكاملة — حجز الملاعب، البطولات، الأكاديميات، الوديات، والمتجر الرياضي.",
       ecosystemNote: "صُنع لخدمة مجتمع كرة القدم المحلي.",
       rights: "جميع الحقوق محفوظة.",
       linksTitle: "روابط سريعة",
@@ -394,11 +433,11 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       titleStart: "From First Kickoff to Final Whistle — ",
       titleHighlight: "All Local Football in One Place.",
       subtitle:
-        "The 90th connects players, football pitch owners, tournament organizers, academies, coaches, and parents in one reliable platform — from booking a pitch to lifting the trophy.",
+        "The 90th connects players, football pitch owners, tournament organizers, academies, coaches, parents, and approved sports merchants in one reliable platform — from booking a pitch to lifting the trophy and gearing up your squad.",
       primaryCta: "Join Early Access",
       secondaryCta: "Explore What We Do",
       stats: [
-        { value: "4", label: "Connected pillars at launch" },
+        { value: "5", label: "Connected pillars at launch" },
         { value: "0", label: "Double-booked pitch slots" },
         { value: "1", label: "Account for all your roles" },
       ],
@@ -409,12 +448,12 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
     about: {
       eyebrow: "Who We Are & Why The 90th",
       title: "Replacing fragmented chats and manual schedules with one dependable system",
-      body: "Local football deserves better than scattered WhatsApp threads, double-booked slots, and spreadsheet tournaments. The 90th brings pitch discovery, tournament operations, academy administration, and friendly matchmaking together on a single verified foundation.",
+      body: "Local football deserves better than scattered WhatsApp threads, double-booked slots, and spreadsheet tournaments. The 90th brings pitch discovery and offers, tournament operations, academy administration, team & academy friendlies, and a verified sports marketplace onto a single foundation.",
       cards: [
         {
           title: "Pitch Discovery & Booking",
           before: "Endless phone calls to check empty hours, unclear pricing, and overlapping reservations.",
-          with90th: "Live availability, transparent pricing & deposits, exclusive slot holds, and clear policies.",
+          with90th: "Live availability, owner-funded offers, exclusive slot holds, pre-deadline reminders, and clear policies.",
         },
         {
           title: "Tournament Operations",
@@ -424,24 +463,29 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
         {
           title: "Academies & Friendlies",
           before: "Informal attendance tracking, scattered parent messages, and hard-to-find friendly opponents.",
-          with90th: "Guardian-controlled child enrollment, group schedules, and age/level friendly matchmaking.",
+          with90th: "Guardian-controlled enrollment and team-vs-team, academy-vs-academy, or team-vs-academy friendlies.",
+        },
+        {
+          title: "Sports Marketplace",
+          before: "Fragmented gear shopping with unverified sellers and zero visibility into stock or fulfillment.",
+          with90th: "Approved multi-vendor stores with transparent pricing, variants, stock, and order tracking.",
         },
       ],
     },
     pillars: {
       eyebrow: "What We Do",
-      title: "Four core capabilities powered by one shared schedule",
+      title: "Five connected capabilities in one football ecosystem",
       subtitle:
-        "Every feature connects seamlessly — tournament fixtures, academy training, and friendly matches all respect the same real-time pitch availability.",
+        "Every feature works together — pitch bookings & offers, tournaments, academies, team/academy friendlies, and a multi-vendor sports marketplace under one scoped account.",
       items: [
         {
           id: "booking",
-          tag: "F01 & F02",
+          tag: "F01 · F02 · F05",
           title: "Pitch Discovery & Booking",
           description:
-            "Compare pitches by area, price, and pitch type, then book a single slot or a recurring weekly schedule with full price transparency.",
+            "Compare pitches by area, price, and pitch type, view owner-funded offers, and book single or recurring slots with full transparency.",
           highlights: [
-            "Instant confirmation or owner approval mode per pitch",
+            "Instant confirmation or owner approval with deadline reminders",
             "Exclusive temporary holds preventing double bookings",
             "Pay online in full, online deposit, or pay at the pitch",
           ],
@@ -476,15 +520,28 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
         {
           id: "friendlies",
           tag: "F07",
-          title: "Academy & Team Friendlies",
+          title: "Team & Academy Friendlies",
           description:
-            "Discover suitable opponents by location, age group, and level, negotiate time and venue, and confirm the pitch in one flow.",
+            "Arrange friendly matches between regular teams, between academies, or team-vs-academy on a confirmed pitch without creating a tournament.",
           highlights: [
-            "Filter opponents by area, age group, and skill level",
+            "Supports team-vs-team, academy-vs-academy & team-vs-academy",
             "Send requests, accept, reject, or propose alternatives",
             "Reserve venue slots through the shared booking engine",
           ],
           icon: "swords",
+        },
+        {
+          id: "marketplace",
+          tag: "Multi-Vendor",
+          title: "Sports Marketplace",
+          description:
+            "Discover and order footballs, kits, shin guards, bags, and training gear from verified merchants who manage their own stock and delivery.",
+          highlights: [
+            "Merchant review and approval required before public selling",
+            "Merchant-managed listings, variants, pricing, stock & shipping",
+            "Order tracking separate from pitch booking and financial ledgers",
+          ],
+          icon: "shopping-bag",
         },
       ],
     },
@@ -502,24 +559,24 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
           summary:
             "See exact pricing and cancellation terms upfront, book recurring games, and enter tournaments with a durable team profile.",
           bullets: [
-            "Filter pitches by area, date, time, price range, and pitch type",
-            "Single or recurring weekly bookings for your regular squad",
-            "Verified reviews unlocked only after confirmed attendance",
-            "Track fixtures, standings, and team history across seasons",
+            "Filter pitches and owner-funded offers by area, date, time & type",
+            "Single/recurring bookings and team or academy friendly matches",
+            "Upcoming 90TH loyalty tiers (Hareef • Maestro • Legend) on paid completed bookings once activated",
+            "Verified attendance-based reviews and football gear from approved merchants",
           ],
         },
         {
           id: "owners",
           label: "Pitch Owners",
           badge: "For Venues & Staff",
-          headline: "Maximize pitch utilization while eliminating booking conflicts",
+          headline: "Maximize utilization with offers and conflict-free control",
           summary:
-            "Configure pricing, durations, confirmation modes, and payment rules, and delegate daily operations safely to pitch staff.",
+            "Configure pricing, owner-funded promotions, durations, confirmation modes, and payment rules, and delegate daily operations safely to staff.",
           bullets: [
-            "Choose instant confirmation or owner approval with deadlines",
+            "Instant confirmation or owner approval with deadline reminders",
+            "Create owner-funded discounts for eligible pitches, dates, or slots",
             "Support pay-at-pitch, online deposits, or full online payment",
             "Assign staff permissions without exposing payouts or ownership",
-            "Receive bookings from individuals, academies, and tournaments",
           ],
         },
         {
@@ -547,7 +604,21 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
             "Showcase age groups, coaches, facilities, schedules, and fees",
             "Guardian-submitted enrollment requests and attendance tracking",
             "Book recurring training slots on shared pitch calendars",
-            "Arrange age-matched friendly matches with nearby academies",
+            "Arrange age-matched friendly matches with academies or eligible teams",
+          ],
+        },
+        {
+          id: "merchants",
+          label: "Sports Merchants",
+          badge: "For Stores & Vendors",
+          headline: "Reach active players, teams, and academies in one marketplace",
+          summary:
+            "Apply for store verification, manage your listings, variants, pricing, and stock, and fulfill orders with clear store-scoped permissions.",
+          bullets: [
+            "Merchant review and approval before public store listing",
+            "Full control over product details, variants, pricing, and stock",
+            "Receive orders and manage preparation, shipping, and status updates",
+            "Store-scoped permissions kept separate from pitch or tournament roles",
           ],
         },
       ],
@@ -564,14 +635,14 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
             "Player bookings, recurring trainings, tournament fixtures, and friendlies all validate against the same server-enforced holds.",
         },
         {
-          title: "Financial & State Integrity",
+          title: "Financial & Domain Separation",
           description:
-            "Booking and payment lifecycles are tracked separately, with server-calculated price snapshots and verified payment webhooks.",
+            "Booking, payment, owner-funded discounts, platform loyalty, and marketplace order lifecycles stay separate and server-verified.",
         },
         {
           title: "Resource-Scoped Authorization",
           description:
-            "Pitch, tournament, team, and academy permissions never leak across resources, backed by traceable audit logs.",
+            "Pitch, tournament, team, academy, and merchant store permissions never leak across resources, backed by audit logs.",
         },
         {
           title: "Child Safeguarding First",
@@ -592,6 +663,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
         { id: "tournament_organizer", label: "Tournament Organizer" },
         { id: "academy_coach", label: "Academy / Coach" },
         { id: "parent", label: "Parent / Guardian" },
+        { id: "merchant", label: "Sports Merchant" },
       ],
       nameLabel: "Full Name",
       namePlaceholder: "e.g., Ahmed Mahmoud",
@@ -600,7 +672,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       cityLabel: "City / Area",
       cityPlaceholder: "e.g., Cairo — Nasr City",
       notesLabel: "Notes (Optional)",
-      notesPlaceholder: "Number of pitches, academy name, or tournament format...",
+      notesPlaceholder: "Number of pitches, academy name, tournament format, or sports products...",
       submit: "Join the Waitlist",
       submitting: "Submitting...",
       successTitle: "You're on the Early Access list!",
@@ -611,7 +683,7 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       privacyNote: "Your details are used solely to contact you about The 90th launch and are never shared.",
     },
     footer: {
-      tagline: "The connected football platform — pitch booking, tournaments, academies, and friendly matches.",
+      tagline: "The connected football platform — pitch booking, tournaments, academies, friendly matches, and sports marketplace.",
       ecosystemNote: "Built for local football communities.",
       rights: "All rights reserved.",
       linksTitle: "Quick Links",
