@@ -9,17 +9,19 @@ import {
   useTransform,
 } from "motion/react";
 import {
-  ArrowLeft,
-  ArrowRight,
   CalendarCheck,
   Check,
+  Compass,
   GraduationCap,
+  LockKeyhole,
   Mail,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   Swords,
   Trophy,
+  UserPlus,
+  UserRoundShield,
 } from "lucide-react";
 import {
   CONTACT_EMAIL,
@@ -30,7 +32,6 @@ import {
 } from "@/data/landing-content";
 import { Navbar } from "./Navbar";
 import { SocialLinks } from "./SocialLinks";
-import { WaitlistForm } from "./WaitlistForm";
 import { scrollToSection } from "@/lib/smooth-scroll";
 import { EASE, Reveal, RevealGroup, RevealItem } from "./motion/Reveal";
 
@@ -68,6 +69,13 @@ const heroCard = {
     y: 0,
     transition: { duration: 0.55, ease: EASE, delay: 0.12 },
   },
+};
+
+const trustIcons = {
+  "calendar-check": CalendarCheck,
+  "shield-check": ShieldCheck,
+  "lock-keyhole": LockKeyhole,
+  "user-round-shield": UserRoundShield,
 };
 
 function PillarIcon({ icon }: { icon: PillarItem["icon"] }) {
@@ -132,7 +140,6 @@ export function LandingPage() {
 
   const copy = LANDING_COPY[locale];
   const isRtl = locale === "ar";
-  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
 
   const handleAnchorClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     if (scrollToSection(href)) {
@@ -191,6 +198,13 @@ export function LandingPage() {
 
                 <motion.p
                   variants={heroItem}
+                  className="mt-5 max-w-xl text-lg font-bold leading-relaxed text-(--text-primary) sm:text-xl"
+                >
+                  {copy.hero.supportingTitle}
+                </motion.p>
+
+                <motion.p
+                  variants={heroItem}
                   className="mt-5 max-w-xl text-base leading-relaxed text-(--text-secondary) sm:text-lg"
                 >
                   {copy.hero.subtitle}
@@ -201,13 +215,13 @@ export function LandingPage() {
                   className="mt-8 flex flex-wrap items-center gap-4"
                 >
                   <a
-                    href="#waitlist"
-                    onClick={(e) => handleAnchorClick(e, "#waitlist")}
-                    className="cta-primary group inline-flex items-center gap-2 rounded-xl bg-(--action-primary-bg) px-6 py-3.5 text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
-                    style={{ boxShadow: "var(--shadow-brand)" }}
+                    href="https://forms.gle/HUYueseDbNX4oQtu6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-(--action-primary-bg) px-6 py-3.5 text-sm font-semibold text-(--action-primary-text) transition hover:brightness-110"
                   >
                     <span>{copy.hero.primaryCta}</span>
-                    <DirectionalArrow className="cta-arrow h-4 w-4 transition-transform duration-200" />
+                    <UserPlus aria-hidden="true" className="h-4 w-4 shrink-0" />
                   </a>
                   <a
                     href="#pillars"
@@ -215,6 +229,7 @@ export function LandingPage() {
                     className="inline-flex items-center gap-2 rounded-xl border border-(--border-default) bg-(--bg-surface)/85 px-6 py-3.5 text-sm font-semibold text-(--text-primary) backdrop-blur-sm transition hover:bg-(--action-secondary-hover) hover:border-(--border-brand)"
                   >
                     <span>{copy.hero.secondaryCta}</span>
+                    <Compass aria-hidden="true" className="h-4 w-4 shrink-0" />
                   </a>
                 </motion.div>
 
@@ -244,7 +259,7 @@ export function LandingPage() {
                     <div className="h-36 w-36 overflow-hidden rounded-3xl shadow-lg">
                       <Image
                         src="/brand/the-90th-neon-football-emblem.png"
-                        alt="The 90th Football Emblem"
+                        alt={copy.hero.emblemAlt}
                         width={160}
                         height={160}
                         className="h-full w-full object-contain"
@@ -254,26 +269,40 @@ export function LandingPage() {
                     <p className="mt-4 font-heading text-lg font-extrabold tracking-wider text-(--text-primary)">
                       THE <span className="text-(--brand-primary)">90TH</span>
                     </p>
-                    <p className="mt-1 text-xs text-(--text-muted)">
-                      {isRtl
-                        ? "حجز ملاعب • بطولات • أكاديميات • وديات • متجر رياضي"
-                        : "Bookings • Tournaments • Academies • Friendlies • Marketplace"}
+                    <p className="mt-1 text-xs font-semibold text-(--text-secondary)">
+                      {copy.hero.brandTagline}
+                    </p>
+                    <p className="mt-2 text-[11px] leading-relaxed text-(--text-muted)">
+                      {copy.hero.ecosystemLine}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-(--border-subtle) bg-(--bg-surface-subtle) px-4 py-3">
-                    <div>
-                      <p className="text-xs font-medium text-(--text-muted)">
-                        {copy.hero.previewSlotLabel}
+                  <div className="mt-6 rounded-xl border border-(--border-subtle) bg-(--bg-surface-subtle) px-4 py-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-sm font-bold text-(--text-primary)">
+                        {copy.hero.previewActivity}
                       </p>
-                      <p className="tabular-nums mt-0.5 text-sm font-bold text-(--text-primary)">
-                        {copy.hero.previewSlotTime}
+                      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-(--status-success-border) bg-(--status-success-bg) px-2.5 py-1 text-[10px] font-semibold text-(--status-success)">
+                        <span className="status-pulse h-1.5 w-1.5 rounded-full bg-(--status-success)" />
+                        {copy.hero.previewStatus}
+                      </span>
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-end justify-between gap-3 border-t border-(--border-subtle) pt-3">
+                      <div>
+                        <p className="text-xs font-medium text-(--text-muted)">
+                          {copy.hero.previewSlotLabel}
+                        </p>
+                        <p className="tabular-nums mt-0.5 text-sm font-bold text-(--text-primary)">
+                          {copy.hero.previewSlotTime}
+                        </p>
+                      </div>
+                      <p className="tabular-nums text-sm font-extrabold text-(--brand-primary)">
+                        {copy.hero.previewPrice}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-(--status-success-border) bg-(--status-success-bg) px-3 py-1 text-xs font-semibold text-(--status-success)">
-                      <span className="status-pulse h-2 w-2 rounded-full bg-(--status-success)" />
-                      {copy.hero.previewStatus}
-                    </span>
+                    <p className="mt-3 text-[10px] leading-relaxed text-(--text-muted)">
+                      {copy.hero.previewDisclaimer}
+                    </p>
                   </div>
                 </div>
               </motion.div>
@@ -428,6 +457,7 @@ export function LandingPage() {
                   <button
                     key={tab.id}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => setActiveTab(tab.id)}
                     className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition cursor-pointer ${
                       selected
@@ -522,7 +552,7 @@ export function LandingPage() {
           className="border-b border-(--border-default) bg-(--bg-page) py-16 sm:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="max-w-3xl">
+            <Reveal className="mx-auto max-w-3xl text-center">
               <span className="text-xs font-bold uppercase tracking-wider text-(--text-muted)">
                 {copy.trust.eyebrow}
               </span>
@@ -534,98 +564,30 @@ export function LandingPage() {
               </p>
             </Reveal>
 
-            <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {copy.trust.items.map((item) => (
-                <RevealItem key={item.title}>
-                  <div
-                    className="premium-card h-full rounded-2xl border border-(--card-border) bg-(--card-surface) p-6"
-                    style={{ boxShadow: "var(--card-shadow)" }}
-                  >
-                    <ShieldCheck className="h-7 w-7 text-(--card-accent)" />
-                    <h3 className="mt-4 text-base font-bold text-(--card-ink)">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-(--card-ink-secondary)">
-                      {item.description}
-                    </p>
-                  </div>
-                </RevealItem>
-              ))}
+            <RevealGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {copy.trust.items.map((item) => {
+                const Icon = trustIcons[item.icon];
+                return (
+                  <RevealItem key={item.title}>
+                    <div
+                      className="premium-card h-full rounded-2xl border border-(--card-border) bg-(--card-surface) p-6"
+                      style={{ boxShadow: "var(--card-shadow)" }}
+                    >
+                      <Icon aria-hidden="true" className="h-7 w-7 text-(--card-accent)" />
+                      <h3 className="mt-4 text-base font-bold text-(--card-ink)">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-(--card-ink-secondary)">
+                        {item.description}
+                      </p>
+                    </div>
+                  </RevealItem>
+                );
+              })}
             </RevealGroup>
           </div>
         </section>
 
-        {/* WAITLIST / EARLY ACCESS */}
-        <section
-          id="waitlist"
-          className="relative isolate overflow-hidden bg-(--bg-page) py-16 sm:py-24"
-        >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <Image
-              src="/brand/the-90th-stadium-hero.png"
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover object-center opacity-60"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgb(7 25 20 / 68%) 0%, rgb(7 25 20 / 60%) 52%, rgb(7 25 20 / 80%) 100%)",
-              }}
-            />
-            <div className="pitch-grid-bg absolute inset-0 opacity-30" />
-          </div>
-
-          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <Reveal className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-(--text-muted)">
-                {copy.waitlist.eyebrow}
-              </span>
-              <h2 className="mt-2 text-2xl font-bold text-(--text-primary) sm:text-4xl">
-                {copy.waitlist.title}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-(--text-secondary)">
-                {copy.waitlist.subtitle}
-              </p>
-
-              <div className="mt-8 flex items-center gap-4 rounded-2xl border border-(--border-default) bg-(--bg-surface) p-4">
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl">
-                  <Image
-                    src="/brand/the-90th-neon-football-emblem.png"
-                    alt="The 90th Football Emblem"
-                    width={56}
-                    height={56}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <div>
-                  <p className="font-heading text-sm font-bold text-(--text-primary)">
-                    THE 90TH
-                  </p>
-                  <p className="mt-0.5 text-xs text-(--text-secondary)">
-                    {isRtl
-                      ? "الويب • الموبايل • لوحة إدارة الملاعب والأكاديميات والمتاجر"
-                      : "Web • Mobile • Venue, Academy & Store Operations"}
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-(--border-default) bg-(--bg-surface) px-4 py-2.5 text-xs font-semibold text-(--text-secondary) transition hover:border-(--border-brand) hover:text-(--text-link)"
-              >
-                <Mail className="h-4 w-4 text-(--text-secondary)" />
-                <span dir="ltr">{CONTACT_EMAIL}</span>
-              </a>
-            </Reveal>
-
-            <Reveal className="lg:col-span-7" delay={0.1}>
-              <WaitlistForm copy={copy.waitlist} />
-            </Reveal>
-          </div>
-        </section>
       </main>
 
       {/* FOOTER */}
@@ -699,15 +661,6 @@ export function LandingPage() {
                     className="hover:text-(--text-link)"
                   >
                     {copy.nav.roles}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#waitlist"
-                    onClick={(e) => handleAnchorClick(e, "#waitlist")}
-                    className="hover:text-(--text-link)"
-                  >
-                    {copy.nav.cta}
                   </a>
                 </li>
               </ul>

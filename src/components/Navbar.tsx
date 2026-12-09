@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { Globe, Menu, X } from "lucide-react";
+import { Globe, Menu, UserPlus, X } from "lucide-react";
 import type { LandingCopy, Locale } from "@/data/landing-content";
 import { scrollToSection } from "@/lib/smooth-scroll";
 import { EASE } from "./motion/Reveal";
@@ -138,14 +138,15 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
             <Globe className="h-3.5 w-3.5 text-(--text-secondary)" />
             <span>{copy.switchLangLabel}</span>
           </button>
-
           <a
-            href="#waitlist"
-            onClick={(e) => handleNavClick(e, "#waitlist")}
-            className="cta-primary rounded-xl bg-(--action-primary-bg) px-4 py-2 text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
-            style={{ boxShadow: "var(--shadow-brand)" }}
+            href="https://forms.gle/HUYueseDbNX4oQtu6"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={copy.cta}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-(--action-primary-bg) px-4 py-2 text-sm font-semibold text-(--action-primary-text) transition hover:brightness-110"
           >
             {copy.cta}
+            <UserPlus aria-hidden="true" className="h-4 w-4 shrink-0" />
           </a>
         </div>
 
@@ -159,6 +160,17 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
             <Globe className="h-3.5 w-3.5 text-(--text-secondary)" />
             <span>{copy.switchLangLabel}</span>
           </button>
+
+          <a
+            href="https://forms.gle/HUYueseDbNX4oQtu6"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={copy.cta}
+            className="inline-flex items-center gap-1 rounded-lg bg-(--action-primary-bg) px-2.5 py-1.5 text-xs font-semibold text-(--action-primary-text) transition hover:brightness-110"
+          >
+            {copy.ctaShort}
+            <UserPlus aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+          </a>
 
           <button
             type="button"
@@ -194,13 +206,6 @@ export function Navbar({ locale, copy, onToggleLocale }: NavbarProps) {
                   {link.label}
                 </a>
               ))}
-              <a
-                href="#waitlist"
-                onClick={(e) => handleNavClick(e, "#waitlist", true)}
-                className="cta-primary mt-2 rounded-xl bg-(--action-primary-bg) px-4 py-2.5 text-center text-sm font-bold text-(--action-primary-text) transition hover:bg-(--action-primary-hover)"
-              >
-                {copy.cta}
-              </a>
             </nav>
           </motion.div>
         )}

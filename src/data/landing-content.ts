@@ -7,14 +7,6 @@ export type AudienceRoleId =
   | "academies"
   | "merchants";
 
-export type WaitlistRole =
-  | "player"
-  | "pitch_owner"
-  | "tournament_organizer"
-  | "academy_coach"
-  | "parent"
-  | "merchant";
-
 export interface PillarItem {
   id: string;
   tag: string;
@@ -77,20 +69,28 @@ export interface LandingCopy {
     pillars: string;
     roles: string;
     trust: string;
-    cta: string;
     switchLangLabel: string;
+    cta: string;
+    ctaShort: string;
   };
   hero: {
     eyebrow: string;
     titleStart: string;
     titleHighlight: string;
+    supportingTitle: string;
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
     stats: { value: string; label: string }[];
     previewStatus: string;
+    previewActivity: string;
     previewSlotLabel: string;
     previewSlotTime: string;
+    previewPrice: string;
+    previewDisclaimer: string;
+    ecosystemLine: string;
+    brandTagline: string;
+    emblemAlt: string;
   };
   about: {
     eyebrow: string;
@@ -114,29 +114,11 @@ export interface LandingCopy {
     eyebrow: string;
     title: string;
     subtitle: string;
-    items: { title: string; description: string }[];
-  };
-  waitlist: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    rolesLabel: string;
-    roles: { id: WaitlistRole; label: string }[];
-    nameLabel: string;
-    namePlaceholder: string;
-    contactLabel: string;
-    contactPlaceholder: string;
-    cityLabel: string;
-    cityPlaceholder: string;
-    notesLabel: string;
-    notesPlaceholder: string;
-    submit: string;
-    submitting: string;
-    successTitle: string;
-    successBody: string;
-    submitAnother: string;
-    validationError: string;
-    privacyNote: string;
+    items: {
+      title: string;
+      description: string;
+      icon: "calendar-check" | "shield-check" | "lock-keyhole" | "user-round-shield";
+    }[];
   };
   footer: {
     tagline: string;
@@ -155,25 +137,33 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       pillars: "المنصة",
       roles: "لمن صُممت",
       trust: "الثقة والأمان",
-      cta: "سجّل اهتمامك",
       switchLangLabel: "EN",
+      cta: "سجل اهتمامك",
+      ctaShort: "سجل",
     },
     hero: {
       eyebrow: "منظومة كرة القدم المتكاملة في مصر",
-      titleStart: "من أول حجز ساعة لحد ",
-      titleHighlight: "تتويج البطولة.. كل كورة القدم المحلية في مكان واحد.",
+      titleStart: "من أول حجز ملعب، ",
+      titleHighlight: "لحد لحظة التتويج.",
+      supportingTitle: "كل ما تحتاجه كرة القدم المحلية، في مكان واحد.",
       subtitle:
-        "The 90th بتجمع اللاعبين، أصحاب الملاعب، منظمي البطولات، الأكاديميات، المدربين، أولياء الأمور، والتجار الرياضيين في تجربة منظمة من أول حجز الساعة لحد التتويج بالبطولة وتجهيز الفريق.",
+        "THE 90TH بتجمع اللاعبين، وأصحاب الملاعب، ومنظمي البطولات، والأكاديميات، والمدربين، وأولياء الأمور، والتجار الرياضيين في منظومة واحدة تسهّل الحجز، وتنظّم المنافسات، وتربط مجتمع كرة القدم ببعضه.",
       primaryCta: "انضم لقائمة الإطلاق المبكر",
-      secondaryCta: "اكتشف ماذا نقدم",
+      secondaryCta: "اكتشف المنصة",
       stats: [
-        { value: "5", label: "محاور متكاملة في الإطلاق الأول" },
+        { value: "5", label: "محاور مترابطة في الإطلاق الأول" },
         { value: "0", label: "تضارب في مواعيد الملاعب" },
-        { value: "1", label: "حساب واحد لكل أدوارك" },
+        { value: "1", label: "حساب واحد لأدوارك المختلفة" },
       ],
-      previewStatus: "متاح للحجز الفوري",
-      previewSlotLabel: "حجز ملعب • خماسي / سباعي",
-      previewSlotTime: "21:00 – 22:00 • EGP 450",
+      previewStatus: "مثال توضيحي",
+      previewActivity: "ملعب خماسي / سباعي",
+      previewSlotLabel: "الموعد المقترح",
+      previewSlotTime: "21:00 – 22:00",
+      previewPrice: "450 جنيهًا",
+      previewDisclaimer: "مثال توضيحي، وليس عرض حجز فعليًا.",
+      ecosystemLine: "حجز ملاعب • بطولات • أكاديميات • وديات • متجر رياضي",
+      brandTagline: "Football. Beyond the Game.",
+      emblemAlt: "شعار THE 90TH لكرة القدم",
     },
     about: {
       eyebrow: "من نحن ولماذا The 90th؟",
@@ -365,62 +355,35 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
     },
     trust: {
       eyebrow: "مبادئ البناء والأمان",
-      title: "منصة مصممة على هندسة واضحة قبل أول سطر كود",
+      title: "هندسة واضحة. ثقة مبنية من الأساس.",
       subtitle:
-        "نحن نبني The 90th على أسس تقنية وتشغيلية صارمة تحمي الحقوق المالية، التوفر، وخصوصية المستخدمين.",
+        "نبني THE 90TH بأسس تقنية وتشغيلية تحمي الحقوق المالية، وتنظّم التوفر، وتحافظ على خصوصية المستخدمين.",
       items: [
         {
-          title: "جدولة واحدة تمنع التضارب",
+          title: "جدولة موحّدة",
           description:
-            "البطولات والأكاديميات والوديات والحجوزات العادية تمر جميعها عبر نظام تحقق خادمي صارم يمنع تعارض المواعيد.",
+            "التحقق من تعارض المواعيد على الخادم عبر الحجوزات والبطولات والأكاديميات والوديات.",
+          icon: "calendar-check",
         },
         {
-          title: "حماية مالية وفصل واضح",
+          title: "حماية مالية",
           description:
-            "فصل تام بين حالة الحجز وحالة الدفع، وحساب الأسعار من السيرفر، مع فصل محاسبي بين عروض الملاك، الولاء، وطلبات المتجر.",
+            "فصل حالات الدفع عن الحجز، والتحقق من الأسعار والحسابات المالية على الخادم.",
+          icon: "shield-check",
         },
         {
-          title: "صلاحيات دقيقة لكل مورد",
+          title: "صلاحيات دقيقة",
           description:
-            "صلاحيات مالك الملعب ومنظم البطولة ومدير الأكاديمية والتاجر المعتمد معزولة تماماً، مع سجل تدقيق (Audit Log) للقرارات المهمة.",
+            "كل مستخدم يصل فقط إلى الموارد والعمليات المسموح بها لدوره وصلاحياته.",
+          icon: "lock-keyhole",
         },
         {
-          title: "خصوصية وأمان الأطفال",
+          title: "خصوصية الأطفال",
           description:
-            "ملفات الأطفال تابعة لولي الأمر فقط، مع تقليل البيانات المنشورة وقنوات تواصل آمنة تحت إشراف البالغين.",
+            "إدارة ملفات الأطفال من خلال ولي الأمر، مع تقليل البيانات الظاهرة وحماية قنوات التواصل.",
+          icon: "user-round-shield",
         },
       ],
-    },
-    waitlist: {
-      eyebrow: "الإطلاق المبكر",
-      title: "كن من أوائل الشركاء واللاعبين على The 90th",
-      subtitle:
-        "سجّل بياناتك الآن لنرسل لك دعوة الوصول المبكر عند فتح التسجيل التجريبي في محافظتك.",
-      rolesLabel: "اختر دورك الأساسي:",
-      roles: [
-        { id: "player", label: "لاعب / كابتن فريق" },
-        { id: "pitch_owner", label: "صاحب ملعب" },
-        { id: "tournament_organizer", label: "منظم بطولات" },
-        { id: "academy_coach", label: "أكاديمية / مدرب" },
-        { id: "parent", label: "ولي أمر" },
-        { id: "merchant", label: "تاجر / متجر رياضي" },
-      ],
-      nameLabel: "الاسم الكامل",
-      namePlaceholder: "مثال: أحمد محمود",
-      contactLabel: "رقم واتساب أو البريد الإلكتروني",
-      contactPlaceholder: "010xxxxxxxx أو name@example.com",
-      cityLabel: "المدينة / المنطقة",
-      cityPlaceholder: "مثال: القاهرة — مدينة نصر",
-      notesLabel: "ملاحظة (اختياري)",
-      notesPlaceholder: "عدد الملاعب، اسم الأكاديمية، نوع البطولات، أو المنتجات الرياضية...",
-      submit: "سجّل في قائمة الانتظار",
-      submitting: "جاري التسجيل...",
-      successTitle: "تم تسجيل اهتمامك بنجاح!",
-      successBody:
-        "شكرًا لانضمامك إلى قائمة الإطلاق المبكر لـ The 90th. سنتواصل معك بمجرد فتح المرحلة التجريبية.",
-      submitAnother: "تسجيل شخص أو ملعب آخر",
-      validationError: "من فضلك أدخل الاسم، وسيلة التواصل، والمدينة.",
-      privacyNote: "بياناتك تُستخدم فقط للتواصل بخصوص إطلاق The 90th ولن يتم مشاركتها مع أي طرف ثالث.",
     },
     footer: {
       tagline: "منظومة كرة القدم المتكاملة — حجز الملاعب، البطولات، الأكاديميات، الوديات، والمتجر الرياضي.",
@@ -437,25 +400,33 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       pillars: "Platform",
       roles: "Built For",
       trust: "Trust & Safety",
-      cta: "Join Waitlist",
       switchLangLabel: "عربي",
+      cta: "Join Waitlist",
+      ctaShort: "Join",
     },
     hero: {
-      eyebrow: "The Connected Football Ecosystem",
-      titleStart: "From First Kickoff to Final Whistle — ",
-      titleHighlight: "All Local Football in One Place.",
+      eyebrow: "Egypt's Integrated Football Ecosystem",
+      titleStart: "From Your First Pitch Booking ",
+      titleHighlight: "to the Championship Moment.",
+      supportingTitle: "Everything Local Football Needs, in One Place.",
       subtitle:
-        "The 90th connects players, football pitch owners, tournament organizers, academies, coaches, parents, and approved sports merchants in one reliable platform — from booking a pitch to lifting the trophy and gearing up your squad.",
-      primaryCta: "Join Early Access",
-      secondaryCta: "Explore What We Do",
+        "THE 90TH brings players, teams, pitch owners, tournament organizers, academies, coaches, parents, and sports retailers together in one connected ecosystem that simplifies bookings, organizes competitions, and connects the football community.",
+      primaryCta: "Join the Early Access List",
+      secondaryCta: "Explore the Platform",
       stats: [
-        { value: "5", label: "Connected pillars at launch" },
-        { value: "0", label: "Double-booked pitch slots" },
-        { value: "1", label: "Account for all your roles" },
+        { value: "5", label: "Connected Pillars at Launch" },
+        { value: "0", label: "Booking Schedule Conflicts" },
+        { value: "1", label: "Account for All Your Roles" },
       ],
-      previewStatus: "Available Now",
-      previewSlotLabel: "Pitch Slot • 5v5 / 7v7",
-      previewSlotTime: "21:00 – 22:00 • EGP 450",
+      previewStatus: "Illustrative Example",
+      previewActivity: "5-a-side / 7-a-side Pitch",
+      previewSlotLabel: "Suggested Time",
+      previewSlotTime: "21:00–22:00",
+      previewPrice: "EGP 450",
+      previewDisclaimer: "Illustrative example only — not an actual available booking.",
+      ecosystemLine: "Bookings • Tournaments • Academies • Friendlies • Marketplace",
+      brandTagline: "Football. Beyond the Game.",
+      emblemAlt: "The 90th football emblem",
     },
     about: {
       eyebrow: "Who We Are & Why The 90th",
@@ -646,63 +617,36 @@ export const LANDING_COPY: Record<Locale, LandingCopy> = {
       ],
     },
     trust: {
-      eyebrow: "Engineering & Trust",
-      title: "Designed for real-world reliability before a single shortcut",
+      eyebrow: "Engineering & Security Principles",
+      title: "Clear Engineering. Trust Built from the Ground Up.",
       subtitle:
-        "Every workflow in The 90th is backed by strict backend verification, conflict protection, and privacy-by-design.",
+        "THE 90TH is built on clear technical and operational principles designed to protect financial integrity, coordinate availability, and safeguard user privacy.",
       items: [
         {
-          title: "Conflict-Free Shared Scheduling",
+          title: "Unified Scheduling",
           description:
-            "Player bookings, recurring trainings, tournament fixtures, and friendlies all validate against the same server-enforced holds.",
+            "Server-side availability validation across bookings, tournaments, academies, and friendly matches.",
+          icon: "calendar-check",
         },
         {
-          title: "Financial & Domain Separation",
+          title: "Financial Integrity",
           description:
-            "Booking, payment, owner-funded discounts, platform loyalty, and marketplace order lifecycles stay separate and server-verified.",
+            "Keep booking and payment states separate, with server-side price validation and financial calculations.",
+          icon: "shield-check",
         },
         {
-          title: "Resource-Scoped Authorization",
+          title: "Precise Access Control",
           description:
-            "Pitch, tournament, team, academy, and merchant store permissions never leak across resources, backed by audit logs.",
+            "Users can access only the resources and operations permitted by their roles and assigned permissions.",
+          icon: "lock-keyhole",
         },
         {
-          title: "Child Safeguarding First",
+          title: "Child Privacy",
           description:
-            "Dependent child profiles remain under verified parent/guardian control with minimal visibility and adult-only coordination.",
+            "Parent-managed child profiles, minimized public data exposure, and appropriately protected communication channels.",
+          icon: "user-round-shield",
         },
       ],
-    },
-    waitlist: {
-      eyebrow: "Early Access",
-      title: "Be among the first partners & players on The 90th",
-      subtitle:
-        "Leave your details below and we will reach out as soon as our early beta opens in your area.",
-      rolesLabel: "Select your primary role:",
-      roles: [
-        { id: "player", label: "Player / Captain" },
-        { id: "pitch_owner", label: "Pitch Owner" },
-        { id: "tournament_organizer", label: "Tournament Organizer" },
-        { id: "academy_coach", label: "Academy / Coach" },
-        { id: "parent", label: "Parent / Guardian" },
-        { id: "merchant", label: "Sports Merchant" },
-      ],
-      nameLabel: "Full Name",
-      namePlaceholder: "e.g., Ahmed Mahmoud",
-      contactLabel: "WhatsApp Number or Email",
-      contactPlaceholder: "010xxxxxxxx or name@example.com",
-      cityLabel: "City / Area",
-      cityPlaceholder: "e.g., Cairo — Nasr City",
-      notesLabel: "Notes (Optional)",
-      notesPlaceholder: "Number of pitches, academy name, tournament format, or sports products...",
-      submit: "Join the Waitlist",
-      submitting: "Submitting...",
-      successTitle: "You're on the Early Access list!",
-      successBody:
-        "Thanks for registering your interest in The 90th. We will contact you as soon as early onboarding opens.",
-      submitAnother: "Register another person or venue",
-      validationError: "Please enter your name, contact info, and city.",
-      privacyNote: "Your details are used solely to contact you about The 90th launch and are never shared.",
     },
     footer: {
       tagline: "The connected football platform — pitch booking, tournaments, academies, friendly matches, and sports marketplace.",
